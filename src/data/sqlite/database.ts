@@ -11,10 +11,12 @@ import {
   RESTAURANT_CONCOURSE_SQL,
   SCHEMA_SQL,
   SKYLINK_LIVE_SQL,
+  WINGSNACK_STORE_SQL,
 } from './schema';
+import { syncWingsnackStore } from './seed-wingsnack';
 import { insertDemoActiveOrder, seedFixtures, setFixtureCoordinates, setFixtureImageKeys } from './seed';
 
-const DATABASE_VERSION = 7;
+const DATABASE_VERSION = 8;
 
 export async function openDatabase(): Promise<SQLiteDatabase> {
   const db = await openDatabaseAsync('airport.db');
@@ -26,6 +28,7 @@ export async function openDatabase(): Promise<SQLiteDatabase> {
   if (catalogSource() === 'places') {
     await importPlacesCatalog(db);
   }
+  await syncWingsnackStore(db);
   return db;
 }
 
@@ -64,6 +67,11 @@ async function migrate(db: SQLiteDatabase): Promise<void> {
     await db.withTransactionAsync(async () => {
       await db.execAsync(MENU_IMAGE_KEY_SQL);
       await setFixtureImageKeys(db);
+    });
+  }
+  if (current < 8) {
+    await db.withTransactionAsync(async () => {
+      await db.execAsync(WINGSNACK_STORE_SQL);
     });
   }
 

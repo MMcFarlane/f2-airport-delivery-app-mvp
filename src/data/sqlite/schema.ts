@@ -161,3 +161,10 @@ ALTER TABLE restaurants ADD COLUMN concourse_confirmed INTEGER NOT NULL DEFAULT 
 export const MENU_IMAGE_KEY_SQL = `
 ALTER TABLE menu_items ADD COLUMN image_key TEXT;
 `;
+
+/** Version 8: the Wingsnack store. Store items keep their pick time in `prep_minutes`; the gate adds the rest. */
+export const WINGSNACK_STORE_SQL = `
+ALTER TABLE restaurants ADD COLUMN kind TEXT NOT NULL DEFAULT 'restaurant' CHECK (kind IN ('restaurant', 'store'));
+ALTER TABLE menu_items ADD COLUMN department TEXT;
+ALTER TABLE menu_items ADD COLUMN tax_category TEXT NOT NULL DEFAULT 'food' CHECK (tax_category IN ('food', 'merchandise'));
+`;

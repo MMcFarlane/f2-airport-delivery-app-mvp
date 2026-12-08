@@ -1,8 +1,9 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import { createDataSource } from '@/src/data';
 import type { DiscountCode } from '@/src/domain';
 
+import { useTripSession } from './TripProvider';
 import { useAsyncValue } from './useAsyncValue';
 
 const emptyCatalog = {
@@ -21,6 +22,15 @@ export function useCatalog() {
     ]);
     return { restaurants, featured, specials };
   }, emptyCatalog);
+
+  // Wingsnack delivery times depend on the trip's gate, so reload when it changes.
+  const gate = useTripSession().trip?.gate ?? null;
+  const loadedGate = useRef(gate);
+  useEffect(() => {
+    if (loadedGate.current === gate) return;
+    loadedGate.current = gate;
+    void reload().catch(() => undefined);
+  }, [gate, reload]);
 
   const getRestaurant = useCallback(async (id: string) => {
     const data = await createDataSource();

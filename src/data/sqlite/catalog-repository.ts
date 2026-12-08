@@ -3,6 +3,9 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import type { CatalogSource } from '@/src/config/catalog';
 import type { CatalogRepository } from '@/src/data/repositories';
 
+import { wingsnackMinutes, withGateDelivery, type MenuItem, type Restaurant } from '@/src/domain';
+
+import { IN_CATALOG, tripGate } from './catalog-scope';
 import { mapDiscount, mapMenuItem, mapRestaurant, type DiscountRow, type MenuItemRow, type RestaurantRow } from './mappers';
 
 const MENU_SELECT = `
@@ -23,7 +26,9 @@ const MENU_SELECT = `
     menu_items.badge,
     menu_items.compare_at_cents,
     menu_items.tags,
-    menu_items.position
+    menu_items.position,
+    menu_items.department,
+    menu_items.tax_category
   FROM menu_items
   JOIN restaurants ON restaurants.id = menu_items.restaurant_id
 `;
@@ -36,53 +41,60 @@ export class SqliteCatalogRepository implements CatalogRepository {
 
   async listRestaurants() {
     const rows = await this.db.getAllAsync<RestaurantRow>(
-      `SELECT * FROM restaurants WHERE source = ? ORDER BY fastest_prep_minutes, position`,
+      `SELECT * FROM restaurants WHERE ${IN_CATALOG} ORDER BY fastest_prep_minutes, position`,
       this.source,
     );
-    return rows.map(mapRestaurant);
+    const gate = await tripGate(this.db);
+    return rows.map((row) => restaurantAtGate(mapRestaurant(row), gate)).sort(byFastest);
   }
 
   async getRestaurant(id: string) {
     const row = await this.db.getFirstAsync<RestaurantRow>(
-      `SELECT * FROM restaurants WHERE id = ? AND source = ?`,
+      `SELECT * FROM restaurants WHERE id = ? AND ${IN_CATALOG}`,
       id,
       this.source,
     );
-    return row ? mapRestaurant(row) : null;
+    return row ? restaurantAtGate(mapRestaurant(row), await tripGate(this.db)) : null;
   }
 
   async listMenu(restaurantId: string) {
     const rows = await this.db.getAllAsync<MenuItemRow>(
-      `${MENU_SELECT} WHERE restaurants.source = ? AND menu_items.restaurant_id = ? AND menu_items.kind = 'item' ORDER BY menu_items.position`,
+      `${MENU_SELECT} WHERE ${IN_CATALOG} AND menu_items.restaurant_id = ? AND menu_items.kind = 'item' ORDER BY menu_items.position`,
       this.source,
       restaurantId,
     );
-    return rows.map(mapMenuItem);
+    return this.atGate(rows);
   }
 
   async listFeatured() {
     const rows = await this.db.getAllAsync<MenuItemRow>(
-      `${MENU_SELECT} WHERE restaurants.source = ? AND menu_items.featured = 1 ORDER BY menu_items.prep_minutes, menu_items.position`,
+      `${MENU_SELECT} WHERE ${IN_CATALOG} AND menu_items.featured = 1 ORDER BY menu_items.prep_minutes, menu_items.position`,
       this.source,
     );
-    return rows.map(mapMenuItem);
+    return (await this.atGate(rows)).sort((a, b) => a.prepMinutes - b.prepMinutes || a.position - b.position);
   }
 
   async listSpecials() {
     const rows = await this.db.getAllAsync<MenuItemRow>(
-      `${MENU_SELECT} WHERE restaurants.source = ? AND menu_items.kind = 'special' ORDER BY menu_items.position`,
+      `${MENU_SELECT} WHERE ${IN_CATALOG} AND menu_items.kind = 'special' ORDER BY menu_items.position`,
       this.source,
     );
-    return rows.map(mapMenuItem);
+    return this.atGate(rows);
   }
 
   async getItem(id: string) {
     const row = await this.db.getFirstAsync<MenuItemRow>(
-      `${MENU_SELECT} WHERE restaurants.source = ? AND menu_items.id = ?`,
+      `${MENU_SELECT} WHERE ${IN_CATALOG} AND menu_items.id = ?`,
       this.source,
       id,
     );
-    return row ? mapMenuItem(row) : null;
+    return row ? (await this.atGate([row]))[0]! : null;
+  }
+
+  /** Store items are stored with their pick time; add the trip to the passenger's gate. */
+  private async atGate(rows: MenuItemRow[]): Promise<MenuItem[]> {
+    const gate = await tripGate(this.db);
+    return rows.map((row) => withGateDelivery(mapMenuItem(row), gate));
   }
 
   async findDiscount(code: string) {
@@ -92,4 +104,14 @@ export class SqliteCatalogRepository implements CatalogRepository {
     );
     return row ? mapDiscount(row) : null;
   }
+}
+
+function restaurantAtGate(restaurant: Restaurant, gate: string | null): Restaurant {
+  return restaurant.kind === 'store'
+    ? { ...restaurant, fastestPrepMinutes: wingsnackMinutes(restaurant.fastestPrepMinutes, gate) }
+    : restaurant;
+}
+
+function byFastest(a: Restaurant, b: Restaurant): number {
+  return a.fastestPrepMinutes - b.fastestPrepMinutes;
 }

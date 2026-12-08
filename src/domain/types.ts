@@ -1,5 +1,7 @@
 import type { CatalogSource } from '@/src/config/catalog';
 
+import type { StoreDepartment, TaxCategory } from './wingsnack';
+
 export const dietaryOptions = ['Vegetarian', 'Vegan', 'Gluten-free', 'Nut allergy', 'Halal'] as const;
 
 export type DietaryPreference = (typeof dietaryOptions)[number];
@@ -16,9 +18,13 @@ export type OrderStatus = (typeof orderStatuses)[number];
 
 export type MenuItemKind = 'item' | 'special';
 
+/** A restaurant cooks to order; a store (Wingsnack) picks from stock at a hub. */
+export type RestaurantKind = 'restaurant' | 'store';
+
 export type Restaurant = {
   id: string;
   source: CatalogSource;
+  kind: RestaurantKind;
   placeId: string | null;
   name: string;
   initials: string;
@@ -56,6 +62,9 @@ export type MenuItem = {
   compareAtCents: number | null;
   tags: string[];
   position: number;
+  /** Set only for Wingsnack store items. Their `prepMinutes` then includes the trip to the gate. */
+  department: StoreDepartment | null;
+  taxCategory: TaxCategory;
 };
 
 export type DiscountCode = {
@@ -121,6 +130,8 @@ export type CartLine = {
   discountCode: string | null;
   imageColor: string;
   imageKey: string | null;
+  department: StoreDepartment | null;
+  taxCategory: TaxCategory;
 };
 
 /** A Google Places photo for one session. Never stored: Google does not allow caching photo names or URIs. */

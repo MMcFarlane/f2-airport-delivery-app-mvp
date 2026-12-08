@@ -1,0 +1,100 @@
+import { airport, type Concourse, type WingsnackHub } from '../config/airport';
+
+import { concourseFromGate } from './locate';
+
+/** The Wingsnack store's departments, in the order the store shows them. */
+export const storeDepartments = [
+  'food_boxes',
+  'drinks',
+  'snacks',
+  'candy',
+  'newsstand',
+  'travel_gear',
+  'shoes',
+  'tech',
+] as const;
+
+export type StoreDepartment = (typeof storeDepartments)[number];
+
+export const storeDepartmentTitles: Record<StoreDepartment, string> = {
+  food_boxes: 'Food boxes',
+  drinks: 'Drinks',
+  snacks: 'Snacks',
+  candy: 'Candy',
+  newsstand: 'Newsstand',
+  travel_gear: 'Travel gear',
+  shoes: 'Shoes',
+  tech: 'Tech',
+};
+
+export type TaxCategory = 'food' | 'merchandise';
+
+/** Food, drinks, snacks and candy are taxed as food; everything else as merchandise. */
+export function departmentTaxCategory(department: StoreDepartment): TaxCategory {
+  return department === 'newsstand' || department === 'travel_gear' || department === 'shoes' || department === 'tech'
+    ? 'merchandise'
+    : 'food';
+}
+
+export function isStoreDepartment(value: string | null): value is StoreDepartment {
+  return value !== null && (storeDepartments as readonly string[]).includes(value);
+}
+
+/** The promise to the stakeholder: any gate within 10 minutes. Also used when the gate is unknown. */
+export const WINGSNACK_MAX_MINUTES = 10;
+export const TRAIN_MINUTES_PER_CONCOURSE = 2;
+export const WALK_MINUTES_NEAREST = 3;
+export const WALK_MINUTES_FARTHEST = 6;
+
+const CONCOURSE_ORDER = Object.keys(airport.concourses) as Concourse[];
+
+export type GateRoute = {
+  hub: WingsnackHub;
+  concourse: Concourse;
+  trainMinutes: number;
+  walkMinutes: number;
+};
+
+/** How a Wingsnack runner gets from the serving hub to a gate, or null for a gate ATL doesn't have. */
+export function wingsnackRoute(gate: string | null): GateRoute | null {
+  if (!gate) return null;
+  const concourse = concourseFromGate(gate);
+  const number = Number(/\d+/.exec(gate)?.[0]);
+  if (!concourse || !Number.isInteger(number)) return null;
+  const count = airport.gateCounts[concourse];
+  if (number < 1 || number > count) return null;
+
+  let best: { hub: WingsnackHub; hops: number } | null = null;
+  for (const hub of airport.wingsnackHubs) {
+    if (!(hub.covers as readonly Concourse[]).includes(concourse)) continue;
+    const hops = Math.abs(CONCOURSE_ORDER.indexOf(hub.concourse) - CONCOURSE_ORDER.indexOf(concourse));
+    if (!best || hops < best.hops) best = { hub, hops };
+  }
+  if (!best) return null;
+
+  // The Plane Train stops at the middle of each concourse, so the walk grows toward either end.
+  const middle = (count + 1) / 2;
+  const reach = middle - 1;
+  const share = reach > 0 ? Math.abs(number - middle) / reach : 0;
+  const walkMinutes = Math.round(WALK_MINUTES_NEAREST + (WALK_MINUTES_FARTHEST - WALK_MINUTES_NEAREST) * share);
+
+  return { hub: best.hub, concourse, trainMinutes: best.hops * TRAIN_MINUTES_PER_CONCOURSE, walkMinutes };
+}
+
+/** Minutes from order to gate for a Wingsnack item: pick it at the hub, ride the train, walk to the gate. */
+export function wingsnackMinutes(pickMinutes: number, gate: string | null): number {
+  const route = wingsnackRoute(gate);
+  if (!route) return WINGSNACK_MAX_MINUTES;
+  return Math.min(WINGSNACK_MAX_MINUTES, pickMinutes + route.trainMinutes + route.walkMinutes);
+}
+
+/**
+ * Store items are stored with their pick time. Restaurant items already include delivery, so they pass through.
+ * Everything that reads `prepMinutes` (the ordering window, cart arrival, browse chips) then sees the real time.
+ */
+export function withGateDelivery<T extends { prepMinutes: number; department: StoreDepartment | null }>(
+  item: T,
+  gate: string | null,
+): T {
+  return item.department ? { ...item, prepMinutes: wingsnackMinutes(item.prepMinutes, gate) } : item;
+}

@@ -2,7 +2,10 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import type { CatalogSource } from '@/src/config/catalog';
 import type { AddCartLineInput, CartRepository } from '@/src/data/repositories';
-import { DEFAULT_TIP_CENTS, type CartLine } from '@/src/domain';
+import { DEFAULT_TIP_CENTS, isStoreDepartment, withGateDelivery, type CartLine } from '@/src/domain';
+
+import { IN_CATALOG, tripGate } from './catalog-scope';
+import { taxCategoryOf } from './mappers';
 
 type CartLineRow = {
   item_id: string;
@@ -16,6 +19,8 @@ type CartLineRow = {
   discount_code: string | null;
   image_color: string;
   image_key: string | null;
+  department: string | null;
+  tax_category: string | null;
 };
 
 export class SqliteCartRepository implements CartRepository {
@@ -38,20 +43,23 @@ export class SqliteCartRepository implements CartRepository {
         menu_items.prep_minutes,
         menu_items.image_color,
         menu_items.image_key,
+        menu_items.department,
+        menu_items.tax_category,
         cart_lines.quantity,
         cart_lines.note,
         cart_lines.discount_code
       FROM cart_lines
       JOIN menu_items ON menu_items.id = cart_lines.item_id
       JOIN restaurants ON restaurants.id = menu_items.restaurant_id
-      WHERE restaurants.source = ?
+      WHERE ${IN_CATALOG}
       ORDER BY cart_lines.rowid`,
       this.source,
     );
+    const gate = await tripGate(this.db);
 
     return {
       tipCents: meta?.tip_cents ?? DEFAULT_TIP_CENTS,
-      lines: rows.map(mapLine),
+      lines: rows.map((row) => withGateDelivery(mapLine(row), gate)),
     };
   }
 
@@ -65,7 +73,7 @@ export class SqliteCartRepository implements CartRepository {
       `SELECT menu_items.id
        FROM menu_items
        JOIN restaurants ON restaurants.id = menu_items.restaurant_id
-       WHERE menu_items.id = ? AND restaurants.source = ?`,
+       WHERE menu_items.id = ? AND ${IN_CATALOG}`,
       input.itemId,
       this.source,
     );
@@ -175,5 +183,7 @@ function mapLine(row: CartLineRow): CartLine {
     discountCode: row.discount_code,
     imageColor: row.image_color,
     imageKey: row.image_key,
+    department: isStoreDepartment(row.department) ? row.department : null,
+    taxCategory: taxCategoryOf(row.tax_category),
   };
 }

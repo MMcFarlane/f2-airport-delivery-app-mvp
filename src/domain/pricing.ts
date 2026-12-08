@@ -1,11 +1,20 @@
+import type { TaxCategory } from './wingsnack';
+
 export const GATE_FEE_CENTS = 249;
+/** Food and drink. Kept for screens that quote the food rate. */
 export const TAX_RATE_PERCENT = 8;
+export const TAX_RATE_PERCENT_BY_CATEGORY: Record<TaxCategory, number> = {
+  food: TAX_RATE_PERCENT,
+  merchandise: 4,
+};
 export const DEFAULT_TIP_CENTS = 300;
 
 export type PriceLine = {
   priceCents: number;
   quantity: number;
   discountPercent: number;
+  /** Defaults to food. */
+  taxCategory?: TaxCategory;
 };
 
 export type PriceQuote = {
@@ -49,7 +58,16 @@ export function priceCart(lines: readonly PriceLine[], tipCents: number = DEFAUL
     0,
   );
   const discountedFoodCents = subtotalCents - discountCents;
-  const taxCents = Math.round((discountedFoodCents * TAX_RATE_PERCENT) / 100);
+  // Tax each category on its discounted total, then round once per category.
+  const taxableCents: Record<TaxCategory, number> = { food: 0, merchandise: 0 };
+  for (const line of lines) {
+    const net = line.priceCents * line.quantity - lineDiscountCents(line.priceCents, line.quantity, line.discountPercent);
+    taxableCents[line.taxCategory ?? 'food'] += net;
+  }
+  const taxCents = (Object.keys(taxableCents) as TaxCategory[]).reduce(
+    (sum, category) => sum + Math.round((taxableCents[category] * TAX_RATE_PERCENT_BY_CATEGORY[category]) / 100),
+    0,
+  );
   const totalCents = discountedFoodCents + GATE_FEE_CENTS + taxCents + tipCents;
 
   return {

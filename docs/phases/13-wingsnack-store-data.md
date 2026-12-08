@@ -1,6 +1,16 @@
 # Phase 13 — Wingsnack store: data and delivery rules
 
-Status: Planned. Ships in TestFlight build 4.
+Status: Done in code (December 8, 2026), checked on web. The catalog is a draft for Ross to edit. Ships in TestFlight build 4.
+
+What was built, and where it differs from the plan below:
+
+- **The catalog** lives in `src/data/wingsnack/catalog.ts`. It has 43 items and 2 bundles, and that file is the one to edit. `syncWingsnackStore` (`src/data/sqlite/seed-wingsnack.ts`) writes it on every launch, so edits reach phones with the next build. An item removed from the catalog is deleted unless a cart or a past order still points at it.
+- **The store row** is a `fixtures` row with `kind = 'store'`. The repositories select `source = ? OR kind = 'store'` (`IN_CATALOG` in `catalog-scope.ts`), so the store appears with either catalog source.
+- **Pick time** is kept in `prep_minutes` rather than a new `pickMinutes` column. The catalog and cart repositories read the trip's gate and add the train and walk time (`withGateDelivery`), so every screen and the ordering window see the real minutes. `useCatalog` reloads when the gate changes.
+- **Database version 8** adds `restaurants.kind`, `menu_items.department` and `menu_items.tax_category`.
+- **The delivery rule** is `wingsnackRoute` and `wingsnackMinutes` in `src/domain/wingsnack.ts`. Hubs and gate counts are in `src/config/airport.ts`.
+- **Tax:** `priceCart` taxes each category on its discounted total (food 8%, merchandise 4%).
+- **Until Phase 14,** Wingsnack's featured items appear in Home's "Featured items", including non-food ones. Phase 14 moves them to the Originals band.
 
 Depends on [12-brand.md](12-brand.md).
 

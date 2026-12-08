@@ -310,6 +310,7 @@ describe('browse hub', () => {
 function restaurant(overrides: Partial<Restaurant> & Pick<Restaurant, 'id' | 'name' | 'cuisine' | 'fastestPrepMinutes'>): Restaurant {
   return {
     source: 'fixtures',
+    kind: 'restaurant',
     placeId: null,
     initials: 'XX',
     color: '#111111',
@@ -343,6 +344,8 @@ function item(
     compareAtCents: null,
     tags: [],
     position: 1,
+    department: null,
+    taxCategory: 'food',
     ...overrides,
   };
 }

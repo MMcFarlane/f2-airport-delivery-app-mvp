@@ -2,6 +2,7 @@ import { formatClock } from './clock';
 import { addMinutes } from './time-window';
 import type { PriceLine } from './pricing';
 import type { OrderStatus } from './types';
+import type { TaxCategory } from './wingsnack';
 
 export const TIP_PRESETS_CENTS = [200, 300, 500] as const;
 
@@ -32,6 +33,7 @@ type PricedLine = {
   priceCents: number;
   quantity: number;
   discountCode: string | null;
+  taxCategory?: TaxCategory;
 };
 
 export function cartPriceLines(lines: readonly PricedLine[], percents: Readonly<Record<string, number>>): PriceLine[] {
@@ -39,6 +41,7 @@ export function cartPriceLines(lines: readonly PricedLine[], percents: Readonly<
     priceCents: line.priceCents,
     quantity: line.quantity,
     discountPercent: line.discountCode ? (percents[line.discountCode.toUpperCase()] ?? 0) : 0,
+    taxCategory: line.taxCategory ?? 'food',
   }));
 }
 

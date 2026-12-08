@@ -9,8 +9,10 @@ import type {
   OrderStatus,
   Profile,
   Restaurant,
+  TaxCategory,
   Trip,
 } from '@/src/domain';
+import { isStoreDepartment } from '@/src/domain/wingsnack';
 
 export type RestaurantRow = {
   id: string;
@@ -30,6 +32,7 @@ export type RestaurantRow = {
   photo_reference: string | null;
   primary_type: string | null;
   concourse_confirmed: number | null;
+  kind: string | null;
 };
 
 export type MenuItemRow = {
@@ -50,6 +53,8 @@ export type MenuItemRow = {
   compare_at_cents: number | null;
   tags: string;
   position: number;
+  department: string | null;
+  tax_category: string | null;
 };
 
 export type DiscountRow = {
@@ -124,6 +129,7 @@ export function mapRestaurant(row: RestaurantRow): Restaurant {
   return {
     id: row.id,
     source: catalogSourceOf(row.source),
+    kind: row.kind === 'store' ? 'store' : 'restaurant',
     placeId: row.place_id,
     name: row.name,
     initials: row.initials,
@@ -161,7 +167,13 @@ export function mapMenuItem(row: MenuItemRow): MenuItem {
     compareAtCents: row.compare_at_cents,
     tags: parseTags(row.tags),
     position: row.position,
+    department: isStoreDepartment(row.department) ? row.department : null,
+    taxCategory: taxCategoryOf(row.tax_category),
   };
+}
+
+export function taxCategoryOf(value: string | null): TaxCategory {
+  return value === 'merchandise' ? 'merchandise' : 'food';
 }
 
 export function mapDiscount(row: DiscountRow): DiscountCode {

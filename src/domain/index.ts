@@ -4,8 +4,20 @@ export {
   formatCents,
   GATE_FEE_CENTS,
   TAX_RATE_PERCENT,
+  TAX_RATE_PERCENT_BY_CATEGORY,
   DEFAULT_TIP_CENTS,
 } from './pricing';
+export {
+  departmentTaxCategory,
+  isStoreDepartment,
+  storeDepartments,
+  storeDepartmentTitles,
+  wingsnackMinutes,
+  wingsnackRoute,
+  withGateDelivery,
+  WINGSNACK_MAX_MINUTES,
+} from './wingsnack';
+export type { GateRoute, StoreDepartment, TaxCategory } from './wingsnack';
 export type { PriceLine, PriceQuote } from './pricing';
 export {
   addMinutes,
@@ -131,6 +143,7 @@ export type {
   DiscountCode,
   MenuItem,
   MenuItemKind,
+  RestaurantKind,
   Order,
   OrderLine,
   OrderStatus,
