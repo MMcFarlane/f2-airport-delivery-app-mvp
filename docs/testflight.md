@@ -18,15 +18,20 @@ How to get a new iOS build to testers. Bundle ID: `com.f2delivers.wingsnack`. Ap
 
 ## Every release
 
-1. **Build and upload.**
+1. **Check package versions.**
+   ```bash
+   npx expo install --check
+   ```
+   It must say "Dependencies are up to date". If not, run `npx expo install --fix` and commit. Build 2 skipped this and crashed at launch: expo-image was newer than expo, and iOS refused to load the app.
+2. **Build and upload.**
    ```bash
    npx eas-cli@latest build --platform ios --profile production --auto-submit
    ```
    The Apple ID it asks for is your **email address**, not the Team ID. The build number goes up automatically.
-2. **Wait** about 5 to 10 minutes for Apple's "processing complete" email.
-3. **App Store Connect:** open **Airport Delivery**, then **TestFlight**, then the external group, then **Add Builds**.
-4. **Update "What to Test"** and click **Submit for Review**. That review usually takes about a day, and later builds of the same version are often quicker.
-5. **Approved:** testers get the update in the TestFlight app.
+3. **Wait** about 5 to 10 minutes for Apple's "processing complete" email.
+4. **App Store Connect:** open **Airport Delivery**, then **TestFlight**, then the external group, then **Add Builds**.
+5. **Update "What to Test"** and click **Submit for Review**. That review usually takes about a day, and later builds of the same version are often quicker.
+6. **Approved:** testers get the update in the TestFlight app.
 
 ## Build status meanings
 
