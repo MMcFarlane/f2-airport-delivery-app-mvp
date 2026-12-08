@@ -9,7 +9,10 @@ export {
 } from './pricing';
 export {
   departmentTaxCategory,
+  isFeaturedFood,
   isStoreDepartment,
+  isStoreItem,
+  minutesRangeLabel,
   storeDepartments,
   storeDepartmentTitles,
   wingsnackMinutes,

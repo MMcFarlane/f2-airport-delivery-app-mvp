@@ -39,7 +39,8 @@ import { markInk, markNeedsBorder } from '@/src/theme/contrast';
 
 import { CartBar } from './CartBar';
 
-export function RestaurantMenu({ id }: { id: string }) {
+/** `initialTab` opens a menu tab such as `category:Candy`; Home's Wingsnack tiles use it. */
+export function RestaurantMenu({ id, initialTab = null }: { id: string; initialTab?: string | null }) {
   const insets = useSafeAreaInsets();
   const { trip } = useTripSession();
   const window = useOrderingWindow(trip);
@@ -52,7 +53,7 @@ export function RestaurantMenu({ id }: { id: string }) {
   const { addItem, addingId, error: addError } = useAddItem(addLine);
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(initialTab);
   const loaded = useAsyncValue(async () => {
     if (!id) return null;
     const data = await createDataSource();

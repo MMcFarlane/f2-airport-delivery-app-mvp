@@ -152,7 +152,8 @@ export const hubChipIds = ['ready10', 'under20', 'under10dollars'] as const;
 
 export type HubChip = (typeof hubChipIds)[number];
 
-export const hubCategoryIds = ['coffee', 'breakfast', 'burgers', 'healthy', 'bar', 'flight'] as const;
+/** `meals` is opened from Home's "What do you need" grid; Browse shows the other six as cards. */
+export const hubCategoryIds = ['coffee', 'breakfast', 'burgers', 'healthy', 'bar', 'flight', 'meals'] as const;
 
 export type HubCategoryId = (typeof hubCategoryIds)[number];
 
@@ -177,7 +178,10 @@ const hubCategories: { id: HubCategoryId; title: string }[] = [
   { id: 'flight', title: 'For the flight' },
 ];
 
-const categoryNeedles: Record<Exclude<HubCategoryId, 'breakfast' | 'flight'>, readonly string[]> = {
+/** Places that sell drinks or sweets rather than a meal. */
+const notMealNeedles = ['coffee', 'café', 'cafe', 'juice', 'smoothie', 'dessert', 'ice cream', 'donut', 'doughnut', 'tea'];
+
+const categoryNeedles: Record<Exclude<HubCategoryId, 'breakfast' | 'flight' | 'meals'>, readonly string[]> = {
   coffee: ['coffee', 'pastry'],
   burgers: ['burger', 'sandwich'],
   healthy: ['bowl', 'smoothie', 'poke'],
@@ -221,6 +225,12 @@ export function restaurantInCategory(
   category: HubCategoryId,
 ): boolean {
   if (category === 'flight') return false;
+  if (category === 'meals') {
+    // Wingsnack counts for its food boxes.
+    if (restaurant.kind === 'store') return true;
+    const cuisine = restaurant.cuisine.toLowerCase();
+    return !notMealNeedles.some((needle) => cuisine.includes(needle));
+  }
   const own = items.filter((item) => item.restaurantId === restaurant.id);
   if (category === 'breakfast') {
     return own.some((item) => item.tags.some((tag) => tag.toLowerCase() === 'breakfast'));

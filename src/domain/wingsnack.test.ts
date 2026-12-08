@@ -7,6 +7,8 @@ import { WINGSNACK_ITEMS, wingsnackMenuRows } from '../data/wingsnack/catalog';
 import { priceCart } from './pricing';
 import {
   departmentTaxCategory,
+  isFeaturedFood,
+  minutesRangeLabel,
   storeDepartments,
   WINGSNACK_MAX_MINUTES,
   wingsnackMinutes,
@@ -109,5 +111,20 @@ describe('Wingsnack catalog', () => {
     for (const item of WINGSNACK_ITEMS.filter((entry) => entry.kind === 'special')) {
       assert.ok(item.compareAtCents && item.compareAtCents > item.priceCents, item.id);
     }
+  });
+});
+
+describe('Wingsnack on Home', () => {
+  it('keeps snacks and merchandise out of Featured food', () => {
+    assert.equal(isFeaturedFood({ department: null }), true);
+    assert.equal(isFeaturedFood({ department: 'food_boxes' }), true);
+    assert.equal(isFeaturedFood({ department: 'candy' }), false);
+    assert.equal(isFeaturedFood({ department: 'tech' }), false);
+  });
+
+  it('labels the delivery range', () => {
+    assert.equal(minutesRangeLabel([]), null);
+    assert.equal(minutesRangeLabel([{ prepMinutes: 5 }, { prepMinutes: 5 }]), '5 min');
+    assert.equal(minutesRangeLabel([{ prepMinutes: 6 }, { prepMinutes: 4 }, { prepMinutes: 5 }]), '4–6 min');
   });
 });

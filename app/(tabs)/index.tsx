@@ -1,5 +1,5 @@
 import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -7,11 +7,25 @@ import { HomeCarousel } from '@/src/components/home/HomeCarousel';
 import { HomeFeaturedCard } from '@/src/components/home/HomeFeaturedCard';
 import { HomeHeader } from '@/src/components/home/HomeHeader';
 import { HomeSpecialCard } from '@/src/components/home/HomeSpecialCard';
+import { NeedGrid, type NeedTile } from '@/src/components/home/NeedGrid';
 import { RestaurantTile } from '@/src/components/home/RestaurantTile';
 import { TripBoard } from '@/src/components/home/TripBoard';
+import { WingsnackOriginals } from '@/src/components/home/WingsnackOriginals';
 import { Muted } from '@/src/components/ui/Screen';
 import { notifyViewportChanged } from '@/src/components/ui/viewport';
-import { cartItemCount, formatCents, type MenuItem } from '@/src/domain';
+import {
+  cartItemCount,
+  formatCents,
+  isFeaturedFood,
+  isStoreItem,
+  minutesRangeLabel,
+  restaurantInCategory,
+  storeDepartmentTitles,
+  wingsnackRoute,
+  type MenuItem,
+  type Restaurant,
+  type StoreDepartment,
+} from '@/src/domain';
 import { errorMessage } from '@/src/hooks/error-message';
 import { useCart } from '@/src/hooks/useCart';
 import { useCatalog } from '@/src/hooks/useCatalog';
@@ -23,6 +37,17 @@ import { colors, space } from '@/src/theme';
 const restaurantsHref = '/browse/restaurants' as Href;
 const featuredHref = '/browse/featured' as Href;
 const specialsHref = '/browse/specials' as Href;
+const WINGSNACK_ID = 'wingsnack';
+
+// Until the store screens land (Phase 15), store tiles open the Wingsnack menu on a department tab.
+function storeHref(department: StoreDepartment | null): Href {
+  const tab = department ? `?tab=${encodeURIComponent(`category:${storeDepartmentTitles[department]}`)}` : '';
+  return `/restaurant/${WINGSNACK_ID}${tab}` as Href;
+}
+
+function placesLabel(count: number): string {
+  return count === 1 ? '1 PLACE' : `${count} PLACES`;
+}
 
 export default function HomeScreen() {
   const { trip, loading, error, openSheet } = useTripSession();
@@ -39,6 +64,62 @@ export default function HomeScreen() {
   const window = useOrderingWindow(trip);
   const cartCount = cartItemCount(cart?.lines ?? []);
   const name = trip?.passengerName || profile?.name || 'Jordan';
+
+  // Wingsnack leads the Restaurants row; everything else keeps its fastest-first order.
+  const restaurants = useMemo(
+    () => [...catalog.restaurants].sort((a, b) => Number(b.kind === 'store') - Number(a.kind === 'store')),
+    [catalog.restaurants],
+  );
+  const originals = catalog.featured.filter(isStoreItem);
+  const featuredFood = catalog.featured.filter(isFeaturedFood);
+  const hub = wingsnackRoute(trip?.gate ?? null)?.hub.name;
+  const range = minutesRangeLabel(originals);
+  const originalsSubtitle = `Grab-and-go meals, snacks, reads and travel gear from our ${hub ? `${hub} hub` : 'hubs'}${range ? ` · ${range}` : ''}`;
+
+  const tiles = useMemo<NeedTile[]>(() => {
+    const items = [...catalog.featured, ...catalog.specials];
+    const reachable = (category: 'meals' | 'coffee') =>
+      restaurants.filter(
+        (restaurant: Restaurant) =>
+          restaurantInCategory(restaurant, items, category) && (!window || window.fits(restaurant.fastestPrepMinutes)),
+      ).length;
+    const store = (id: StoreDepartment, icon: NeedTile['icon']): NeedTile => ({
+      id,
+      title: storeDepartmentTitles[id],
+      detail: 'WINGSNACK',
+      icon,
+      onPress: () => router.push(storeHref(id)),
+    });
+    return [
+      {
+        id: 'meals',
+        title: 'Meals',
+        detail: placesLabel(reachable('meals')),
+        icon: { set: 'ion', name: 'restaurant-outline' },
+        onPress: () => router.push(`${restaurantsHref}?category=meals` as Href),
+      },
+      {
+        id: 'coffee',
+        title: 'Coffee',
+        detail: placesLabel(reachable('coffee')),
+        icon: { set: 'ion', name: 'cafe-outline' },
+        onPress: () => router.push(`${restaurantsHref}?category=coffee` as Href),
+      },
+      store('candy', { set: 'mci', name: 'candy-outline' }),
+      store('newsstand', { set: 'ion', name: 'newspaper-outline' }),
+      store('travel_gear', { set: 'mci', name: 'bag-suitcase-outline' }),
+      store('shoes', { set: 'mci', name: 'shoe-sneaker' }),
+      store('tech', { set: 'ion', name: 'flash-outline' }),
+      {
+        id: 'wingsnack',
+        title: 'Wingsnack',
+        detail: 'FOOD + MORE',
+        icon: { set: 'ion', name: 'airplane-outline' },
+        highlight: true,
+        onPress: () => router.push(storeHref(null)),
+      },
+    ];
+  }, [catalog.featured, catalog.specials, restaurants, window]);
 
   async function addItem(item: MenuItem) {
     if (!window || !window.fits(item.prepMinutes) || addingId) return;
@@ -86,8 +167,10 @@ export default function HomeScreen() {
 
         {window && !catalog.loading ? (
           <>
+            <NeedGrid title={`What do you need, ${name}?`} tiles={tiles} />
+
             <HomeCarousel title="Restaurants" onSeeAll={() => router.push(restaurantsHref)}>
-              {catalog.restaurants.map((restaurant) => {
+              {restaurants.map((restaurant) => {
                 const tooLate = !window.fits(restaurant.fastestPrepMinutes);
                 return (
                   <RestaurantTile
@@ -104,8 +187,31 @@ export default function HomeScreen() {
               })}
             </HomeCarousel>
 
-            <HomeCarousel title="Featured items" onSeeAll={() => router.push(featuredHref)}>
-              {catalog.featured.map((item) => {
+            {originals.length > 0 ? (
+              <WingsnackOriginals
+                subtitle={originalsSubtitle}
+                bleed={space.xl}
+                onShopAll={() => router.push(storeHref(null))}
+                cards={originals.map((item) => {
+                  const tooLate = !window.fits(item.prepMinutes);
+                  return {
+                    id: item.id,
+                    name: item.name,
+                    price: formatCents(item.priceCents),
+                    minutes: `${item.prepMinutes} MIN`,
+                    imageColor: item.imageColor,
+                    imageKey: item.imageKey,
+                    tooLate,
+                    adding: addingId === item.id,
+                    onPress: () => router.push(`/item/${item.id}` as Href),
+                    onAdd: tooLate ? undefined : () => void addItem(item),
+                  };
+                })}
+              />
+            ) : null}
+
+            <HomeCarousel title="Featured food" onSeeAll={() => router.push(featuredHref)}>
+              {featuredFood.map((item) => {
                 const tooLate = !window.fits(item.prepMinutes);
                 return (
                   <HomeFeaturedCard
@@ -132,7 +238,7 @@ export default function HomeScreen() {
                   <HomeSpecialCard
                     key={item.id}
                     name={item.name}
-                    description={item.description}
+                    description={`${item.restaurantName} · ${item.description}`}
                     price={formatCents(item.priceCents)}
                     minutes={`${item.prepMinutes} MIN`}
                     badge={item.badge}

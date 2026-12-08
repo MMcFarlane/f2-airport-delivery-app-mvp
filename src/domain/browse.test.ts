@@ -305,6 +305,18 @@ describe('browse hub', () => {
     assert.equal(parseHubCategory('flight'), 'flight');
     assert.equal(parseHubCategory('pastry'), null);
   });
+
+  it('counts restaurants and the Wingsnack store as meals, but not coffee or juice bars', () => {
+    const grill = restaurant({ id: 'grill', name: 'Grill', cuisine: 'Burgers, fries', fastestPrepMinutes: 8 });
+    const cafe = restaurant({ id: 'cafe', name: 'Cafe', cuisine: 'Coffee, pastries', fastestPrepMinutes: 5 });
+    const juice = restaurant({ id: 'juice', name: 'Juice', cuisine: 'Juice & smoothies', fastestPrepMinutes: 6 });
+    const store = restaurant({ id: 'wingsnack', name: 'Wingsnack', cuisine: 'Food boxes, snacks', fastestPrepMinutes: 5, kind: 'store' });
+    assert.deepEqual(
+      [grill, cafe, juice, store].filter((place) => restaurantInCategory(place, [], 'meals')).map((place) => place.id),
+      ['grill', 'wingsnack'],
+    );
+    assert.equal(parseHubCategory('meals'), 'meals');
+  });
 });
 
 function restaurant(overrides: Partial<Restaurant> & Pick<Restaurant, 'id' | 'name' | 'cuisine' | 'fastestPrepMinutes'>): Restaurant {

@@ -26,6 +26,7 @@ const swatches: Record<HubCategoryId, string> = {
   healthy: '#A9D195',
   bar: '#C98A4B',
   flight: '#9DB8E8',
+  meals: '#F2B36B',
 };
 
 const chips: { id: HubChip; label: string; icon: boolean }[] = [

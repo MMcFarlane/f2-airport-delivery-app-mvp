@@ -142,7 +142,7 @@ Home stays active on Home. Browse stays active on the hub and the three list scr
 | 11. Photos | [phases/11-photos.md](phases/11-photos.md) | Done |
 | 12. Wingsnack brand | [phases/12-brand.md](phases/12-brand.md) | Done in code; device check in build 4 |
 | 13. Wingsnack store data | [phases/13-wingsnack-store-data.md](phases/13-wingsnack-store-data.md) | Done in code; catalog awaiting Ross's edits |
-| 14. Home redesign | [phases/14-home.md](phases/14-home.md) | Planned (build 4) |
+| 14. Home redesign | [phases/14-home.md](phases/14-home.md) | Done in code; device check in build 4 |
 | 15. Store screens and split checkout | [phases/15-store-screens-and-split-checkout.md](phases/15-store-screens-and-split-checkout.md) | Planned (build 4) |
 | 16. Active order on Home | [phases/16-active-order.md](phases/16-active-order.md) | Planned (build 5) |
 | 17. Check your connection | [phases/17-check-flight.md](phases/17-check-flight.md) | Planned (build 5) |

@@ -1,6 +1,15 @@
 # Phase 14 — Home redesign
 
-Status: Planned. Ships in TestFlight build 4.
+Status: Done in code (December 8, 2026), checked on web. Ships in TestFlight build 4.
+
+What was built, and where it differs from the plan below:
+
+- **Restaurant names stay under the tiles.** The mock drops them, but the TestFlight build shows Google photos of storefronts rather than initials, and photos alone don't say which restaurant it is. To match the mock exactly, remove the name line in `RestaurantTile`.
+- **Store tiles and Shop all** open the Wingsnack menu (`/restaurant/wingsnack?tab=category:Candy`) until Phase 15 adds the store screens.
+- **Meals** is a new `meals` category, opened only from Home and not shown as a Browse card. It counts every restaurant except coffee, juice and dessert places, and counts Wingsnack for its food boxes.
+- **The grid's counts** only include places that can deliver before the passenger boards.
+- **Product cards** follow the existing card layout: the "Product photo" caption sits at the top and the time badge at the bottom, which is the reverse of the mock.
+- **When the gate changes,** the Originals subtitle names the serving hub and the delivery range, and both update.
 
 Depends on [13-wingsnack-store-data.md](13-wingsnack-store-data.md).
 

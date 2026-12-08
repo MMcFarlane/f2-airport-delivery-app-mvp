@@ -1,6 +1,7 @@
 import { airport, type Concourse, type WingsnackHub } from '../config/airport';
 
 import { concourseFromGate } from './locate';
+import type { MenuItem } from './types';
 
 /** The Wingsnack store's departments, in the order the store shows them. */
 export const storeDepartments = [
@@ -97,4 +98,22 @@ export function withGateDelivery<T extends { prepMinutes: number; department: St
   gate: string | null,
 ): T {
   return item.department ? { ...item, prepMinutes: wingsnackMinutes(item.prepMinutes, gate) } : item;
+}
+
+/** Home's "Featured food": restaurant dishes and Wingsnack food boxes, not snacks or merchandise. */
+export function isFeaturedFood(item: Pick<MenuItem, 'department'>): boolean {
+  return item.department === null || item.department === 'food_boxes';
+}
+
+export function isStoreItem(item: Pick<MenuItem, 'department'>): boolean {
+  return item.department !== null;
+}
+
+/** "4–6 min" across the given items' delivery times, or "5 min" when they agree. */
+export function minutesRangeLabel(items: readonly Pick<MenuItem, 'prepMinutes'>[]): string | null {
+  if (items.length === 0) return null;
+  const minutes = items.map((item) => item.prepMinutes);
+  const low = Math.min(...minutes);
+  const high = Math.max(...minutes);
+  return low === high ? `${low} min` : `${low}–${high} min`;
 }
