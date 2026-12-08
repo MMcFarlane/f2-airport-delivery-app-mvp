@@ -87,8 +87,10 @@ export type TripRow = {
 
 export type OrderRow = {
   id: string;
+  checkout_id: string | null;
   restaurant_id: string;
   restaurant_name: string;
+  restaurant_kind: string | null;
   restaurant_initials: string | null;
   restaurant_color: string | null;
   restaurant_location: string | null;
@@ -215,8 +217,10 @@ export function mapTrip(row: TripRow): Trip {
 export function mapOrder(row: OrderRow, lines: OrderLineRow[]): Order {
   return {
     id: row.id,
+    checkoutId: row.checkout_id ?? row.id,
     restaurantId: row.restaurant_id,
     restaurantName: row.restaurant_name,
+    restaurantKind: row.restaurant_kind === 'store' ? 'store' : 'restaurant',
     restaurantInitials: row.restaurant_initials || initialsFrom(row.restaurant_name),
     restaurantColor: row.restaurant_color || '#FFFFFF',
     restaurantLocation: row.restaurant_location,

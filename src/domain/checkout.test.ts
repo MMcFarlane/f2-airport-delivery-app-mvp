@@ -12,6 +12,8 @@ import {
   groupCartByRestaurant,
   itemCountLabel,
   orderItemSummary,
+  preparingLine,
+  splitCheckoutTotals,
   parseTipCents,
   placedTitle,
   spareCopy,
@@ -91,6 +93,64 @@ describe('checkout copy', () => {
         ['Runway Burger', ['Double smash burger', 'Loaded fries']],
         ['Gate Café', ['Latte']],
       ],
+    );
+  });
+});
+
+describe('split checkout', () => {
+  it('gives each store its own food and shares tax, fee and tip so the totals add up', () => {
+    const burger = [
+      { priceCents: 1450, quantity: 1, discountPercent: 10 },
+      { priceCents: 650, quantity: 1, discountPercent: 0 },
+    ];
+    const wingsnack = [
+      { priceCents: 375, quantity: 1, discountPercent: 0, taxCategory: 'food' as const },
+      { priceCents: 2999, quantity: 1, discountPercent: 0, taxCategory: 'merchandise' as const },
+    ];
+    const quote = priceCart([...burger, ...wingsnack], 300);
+    const totals = splitCheckoutTotals([burger, wingsnack], quote);
+
+    assert.equal(totals.length, 2);
+    assert.equal(totals[0]! + totals[1]!, quote.totalCents);
+    // Burger: 1955 food + 156 tax + half of 249 + half of 300.
+    assert.equal(totals[0], 1955 + 156 + 125 + 150);
+    // Wingsnack: 3374 goods + 150 tax (8% on the Coke, 4% on the pillow, rounded with the whole cart) + 124 + 150.
+    assert.equal(totals[1], 3374 + 150 + 124 + 150);
+  });
+
+  it('keeps a single-store cart at the full quote', () => {
+    const lines = [{ priceCents: 1450, quantity: 2, discountPercent: 0 }];
+    const quote = priceCart(lines, 500);
+    assert.deepEqual(splitCheckoutTotals([lines], quote), [quote.totalCents]);
+  });
+
+  it('adds up for awkward cents across three stores', () => {
+    const groups = [
+      [{ priceCents: 333, quantity: 1, discountPercent: 0 }],
+      [{ priceCents: 333, quantity: 1, discountPercent: 0 }],
+      [{ priceCents: 334, quantity: 1, discountPercent: 0, taxCategory: 'merchandise' as const }],
+    ];
+    const quote = priceCart(groups.flat(), 200);
+    const totals = splitCheckoutTotals(groups, quote);
+    assert.equal(totals.reduce((sum, cents) => sum + cents, 0), quote.totalCents);
+  });
+});
+
+describe('preparing line', () => {
+  it('cooks at restaurants and packs at Wingsnack', () => {
+    assert.equal(
+      preparingLine([{ name: 'Runway Burger', isStore: false }], 'B14'),
+      "Runway Burger is cooking. We'll bring it to Gate B14.",
+    );
+    assert.equal(
+      preparingLine(
+        [
+          { name: 'Runway Burger', isStore: false },
+          { name: 'Wingsnack', isStore: true },
+        ],
+        'B14',
+      ),
+      "Runway Burger is cooking and Wingsnack is packing. We'll bring it to Gate B14.",
     );
   });
 });

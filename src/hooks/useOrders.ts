@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 import { createDataSource } from '@/src/data';
-import type { CreateOrderInput } from '@/src/data/repositories';
+import type { CreateCheckoutInput, CreateOrderInput } from '@/src/data/repositories';
 
 import { useAsyncValue } from './useAsyncValue';
 
@@ -21,6 +21,26 @@ export function useOrders() {
     [setValue],
   );
 
+  const createCheckout = useCallback(
+    async (input: CreateCheckoutInput) => {
+      const data = await createDataSource();
+      const created = await data.orders.createCheckout(input);
+      setValue(await data.orders.listOrders());
+      return created;
+    },
+    [setValue],
+  );
+
+  /** Moves every store in the checkout one step along, for the demo control. */
+  const advanceCheckout = useCallback(
+    async (orderIds: readonly string[]) => {
+      const data = await createDataSource();
+      for (const id of orderIds) await data.orders.advanceStatus(id);
+      setValue(await data.orders.listOrders());
+    },
+    [setValue],
+  );
+
   const advanceStatus = useCallback(
     async (id: string) => {
       const data = await createDataSource();
@@ -31,5 +51,5 @@ export function useOrders() {
     [setValue],
   );
 
-  return { orders, loading, error, reload, createOrder, advanceStatus };
+  return { orders, loading, error, reload, createOrder, createCheckout, advanceCheckout, advanceStatus };
 }

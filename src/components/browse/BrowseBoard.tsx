@@ -5,9 +5,12 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Muted } from '@/src/components/ui/Screen';
+import { storeHref } from '@/src/components/store/StoreScreen';
 import {
   hubCategorySummaries,
   hubCounts,
+  isStoreItem,
+  itemPassesHub,
   type HubCategoryId,
   type HubChip,
 } from '@/src/domain';
@@ -46,6 +49,7 @@ export function BrowseBoard() {
   const catalogItems = [...menus.items, ...catalog.specials];
   const counts = ready ? hubCounts(catalog.restaurants, catalog.featured, catalog.specials, catalogItems, chip, text) : null;
   const categories = ready ? hubCategorySummaries(catalog.restaurants, catalogItems, chip, text) : [];
+  const storeCount = ready ? catalogItems.filter((item) => isStoreItem(item) && itemPassesHub(item, chip, text)).length : 0;
 
   function openList(list: 'restaurants' | 'featured' | 'specials', category?: HubCategoryId) {
     router.push(listHref(list, text, chip, category ?? null));
@@ -111,6 +115,23 @@ export function BrowseBoard() {
             <StatCard count={counts.featured} label="Featured items" onPress={() => openList('featured')} />
             <StatCard count={counts.specials} label="Specials & bundles" onPress={() => openList('specials')} />
           </View>
+        ) : null}
+
+        {ready ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Wingsnack store, ${storeCount} items`}
+            onPress={() => router.push(storeHref(null, text))}
+            style={({ pressed }) => [styles.store, pressed && styles.pressed]}>
+            <Ionicons name="airplane-outline" size={26} color={colors.ink} />
+            <View style={styles.cardCopy}>
+              <Text style={styles.cardTitle}>Wingsnack store</Text>
+              <Text style={styles.storeDetail}>
+                {storeCount === 1 ? '1 ITEM' : `${storeCount} ITEMS`} · FOOD BOXES, SNACKS, READS & TRAVEL GEAR
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.ink} />
+          </Pressable>
         ) : null}
 
         {categories.length > 0 ? (
@@ -253,6 +274,20 @@ const styles = StyleSheet.create({
   },
   categories: {
     gap: space.md,
+  },
+  store: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    borderRadius: 16,
+    backgroundColor: colors.accent,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.lg,
+  },
+  storeDetail: {
+    ...type.badge,
+    fontSize: 11,
+    color: colors.ink,
   },
   categoriesLabel: {
     ...type.label,

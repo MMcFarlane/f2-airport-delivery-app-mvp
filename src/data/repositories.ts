@@ -45,6 +45,15 @@ export type CreateOrderInput = {
   passengerLocation?: PassengerFix | null;
 };
 
+/** One payment: one order per store, sharing one confirmation code. */
+export type CreateCheckoutInput = {
+  gate: string;
+  passengerName: string;
+  status?: OrderStatus;
+  passengerLocation?: PassengerFix | null;
+  orders: Pick<CreateOrderInput, 'restaurantId' | 'totalCents' | 'summary' | 'lines'>[];
+};
+
 export type ProfilePatch = {
   name?: string;
   email?: string;
@@ -85,6 +94,10 @@ export type OrderRepository = {
   listOrders(): Promise<Order[]>;
   getOrder(id: string): Promise<Order | null>;
   createOrder(input: CreateOrderInput): Promise<Order>;
+  /** Saves every store's order in one transaction. Returns them in input order. */
+  createCheckout(input: CreateCheckoutInput): Promise<Order[]>;
+  /** Every order paid for together with this one, oldest first. Empty when the order is unknown. */
+  listCheckout(orderId: string): Promise<Order[]>;
   advanceStatus(id: string): Promise<Order | null>;
 };
 

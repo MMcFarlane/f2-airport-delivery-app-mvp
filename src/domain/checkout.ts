@@ -1,6 +1,6 @@
 import { formatClock } from './clock';
 import { addMinutes } from './time-window';
-import type { PriceLine } from './pricing';
+import { lineDiscountCents, TAX_RATE_PERCENT_BY_CATEGORY, type PriceLine, type PriceQuote } from './pricing';
 import type { OrderStatus } from './types';
 import type { TaxCategory } from './wingsnack';
 
@@ -110,6 +110,57 @@ export function placedTitle(name: string): string {
 
 export function cookingLine(restaurantName: string, gate: string): string {
   return `${restaurantName} is cooking. We'll bring it to Gate ${gate}.`;
+}
+
+/** "Runway Burger is cooking", "Wingsnack is packing", or both, for one checkout. */
+export function preparingLine(stores: readonly { name: string; isStore: boolean }[], gate: string): string {
+  const parts = stores.map((store) => `${store.name} is ${store.isStore ? 'packing' : 'cooking'}`);
+  const joined = parts.length <= 1 ? (parts[0] ?? 'Your order is being prepared') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
+  return `${joined}. We'll bring it to Gate ${gate}.`;
+}
+
+/**
+ * Splits one payment into one total per store. Each store keeps its own food and discounts; the tax, the gate
+ * fee and the tip are shared out so the totals add up to the amount paid, to the cent.
+ * Tax goes by each store's own tax; the fee and tip are split evenly, with spare cents to the first stores.
+ */
+export function splitCheckoutTotals(groups: readonly (readonly PriceLine[])[], quote: PriceQuote): number[] {
+  if (groups.length === 0) return [];
+  const goods = groups.map((lines) =>
+    lines.reduce(
+      (sum, line) =>
+        sum + line.priceCents * line.quantity - lineDiscountCents(line.priceCents, line.quantity, line.discountPercent),
+      0,
+    ),
+  );
+  const ownTax = groups.map((lines) =>
+    lines.reduce((sum, line) => {
+      const net =
+        line.priceCents * line.quantity - lineDiscountCents(line.priceCents, line.quantity, line.discountPercent);
+      return sum + (net * TAX_RATE_PERCENT_BY_CATEGORY[line.taxCategory ?? 'food']) / 100;
+    }, 0),
+  );
+  const tax = shareOut(quote.taxCents, ownTax);
+  const fee = shareOut(quote.feeCents, groups.map(() => 1));
+  const tip = shareOut(quote.tipCents, groups.map(() => 1));
+  return goods.map((cents, index) => cents + tax[index]! + fee[index]! + tip[index]!);
+}
+
+/** Largest-remainder split of `total` cents by `weights`. Equal shares when every weight is zero. */
+function shareOut(total: number, weights: readonly number[]): number[] {
+  const sum = weights.reduce((acc, weight) => acc + weight, 0);
+  const shares = sum > 0 ? weights.map((weight) => (total * weight) / sum) : weights.map(() => total / weights.length);
+  const floors = shares.map(Math.floor);
+  let spare = total - floors.reduce((acc, value) => acc + value, 0);
+  const order = shares
+    .map((share, index) => ({ index, remainder: share - Math.floor(share) }))
+    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (const { index } of order) {
+    if (spare <= 0) break;
+    floors[index]! += 1;
+    spare -= 1;
+  }
+  return floors;
 }
 
 export function orderItemSummary(names: readonly string[]): string {

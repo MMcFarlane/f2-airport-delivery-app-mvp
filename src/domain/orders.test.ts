@@ -12,6 +12,8 @@ import {
   planReorder,
   progressFilled,
   reorderMessage,
+  combineCheckout,
+  groupCheckouts,
 } from './orders';
 import type { Order } from './types';
 
@@ -21,8 +23,10 @@ const now = new Date('2026-10-17T14:17:00-04:00');
 
 function order(partial: Pick<Order, 'id' | 'status'> & Partial<Order>): Order {
   return {
+    checkoutId: partial.id,
     restaurantId: 'runway-burger',
     restaurantName: 'Runway Burger',
+    restaurantKind: 'restaurant',
     restaurantInitials: 'RB',
     restaurantColor: '#FFC940',
     restaurantLocation: 'Concourse B, near gate B9',
@@ -101,5 +105,31 @@ describe('orders', () => {
       'Brisket is too late for this departure. Oat milk latte is no longer on the menu. Added the rest to your cart.',
     );
     assert.equal(reorderMessage(plan.filter((line) => line.outcome === 'add')), null);
+  });
+});
+
+describe('checkouts', () => {
+  it('shows a two-store checkout as one order with the slowest status', () => {
+    const burger = order({ id: 'a', status: 'courier_on_the_way', checkoutId: 'a', totalCents: 2386, summary: 'Burger' });
+    const snacks = order({
+      id: 'b',
+      status: 'being_prepared',
+      checkoutId: 'a',
+      restaurantName: 'Wingsnack',
+      totalCents: 3798,
+      summary: 'Coca-Cola',
+    });
+    const alone = order({ id: 'c', status: 'delivered' });
+
+    const groups = groupCheckouts([burger, snacks, alone]);
+    assert.deepEqual(groups.map((group) => group.map((entry) => entry.id)), [['a', 'b'], ['c']]);
+
+    const combined = combineCheckout(groups[0]!)!;
+    assert.equal(combined.id, 'b');
+    assert.equal(combined.status, 'being_prepared');
+    assert.equal(combined.restaurantName, 'Runway Burger + Wingsnack');
+    assert.equal(combined.totalCents, 6184);
+    assert.equal(combined.summary, 'Burger, Coca-Cola');
+    assert.equal(combineCheckout(groups[1]!), alone);
   });
 });

@@ -12,11 +12,12 @@ import {
   SCHEMA_SQL,
   SKYLINK_LIVE_SQL,
   WINGSNACK_STORE_SQL,
+  CHECKOUT_SQL,
 } from './schema';
 import { syncWingsnackStore } from './seed-wingsnack';
 import { insertDemoActiveOrder, seedFixtures, setFixtureCoordinates, setFixtureImageKeys } from './seed';
 
-const DATABASE_VERSION = 8;
+const DATABASE_VERSION = 9;
 
 export async function openDatabase(): Promise<SQLiteDatabase> {
   const db = await openDatabaseAsync('airport.db');
@@ -72,6 +73,11 @@ async function migrate(db: SQLiteDatabase): Promise<void> {
   if (current < 8) {
     await db.withTransactionAsync(async () => {
       await db.execAsync(WINGSNACK_STORE_SQL);
+    });
+  }
+  if (current < 9) {
+    await db.withTransactionAsync(async () => {
+      await db.execAsync(CHECKOUT_SQL);
     });
   }
 

@@ -39,8 +39,7 @@ import { markInk, markNeedsBorder } from '@/src/theme/contrast';
 
 import { CartBar } from './CartBar';
 
-/** `initialTab` opens a menu tab such as `category:Candy`; Home's Wingsnack tiles use it. */
-export function RestaurantMenu({ id, initialTab = null }: { id: string; initialTab?: string | null }) {
+export function RestaurantMenu({ id }: { id: string }) {
   const insets = useSafeAreaInsets();
   const { trip } = useTripSession();
   const window = useOrderingWindow(trip);
@@ -53,7 +52,7 @@ export function RestaurantMenu({ id, initialTab = null }: { id: string; initialT
   const { addItem, addingId, error: addError } = useAddItem(addLine);
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
-  const [picked, setPicked] = useState<string | null>(initialTab);
+  const [picked, setPicked] = useState<string | null>(null);
   const loaded = useAsyncValue(async () => {
     if (!id) return null;
     const data = await createDataSource();
@@ -325,7 +324,7 @@ function goBack() {
   else router.navigate('/');
 }
 
-function useDiscountPercents(lines: readonly { discountCode: string | null }[]) {
+export function useDiscountPercents(lines: readonly { discountCode: string | null }[]) {
   const key = [...new Set(lines.flatMap((line) => (line.discountCode ? [line.discountCode] : [])))].sort().join('\n');
   const [percents, setPercents] = useState<Record<string, number>>({});
 

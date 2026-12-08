@@ -10,6 +10,8 @@ import { createDataSource } from '@/src/data';
 import {
   activeOrder,
   arrivesAtLabel,
+  combineCheckout,
+  groupCheckouts,
   canAdvanceStatus,
   cartArrival,
   deliveredOrders,
@@ -34,7 +36,7 @@ import { colors, space, type } from '@/src/theme';
 import { markInk, markNeedsBorder } from '@/src/theme/contrast';
 
 export function OrdersBoard() {
-  const { orders, loading, error, reload, advanceStatus } = useOrders();
+  const { orders, loading, error, reload, advanceCheckout } = useOrders();
   const { trip } = useTripSession();
   const window = useOrderingWindow(trip);
   const { addLine } = useCart();
@@ -48,7 +50,13 @@ export function OrdersBoard() {
     }, [reload]),
   );
 
-  const list = orders ?? [];
+  // A checkout with several stores shows as one order: every store's lines, one code, the slowest status.
+  const checkouts = groupCheckouts(orders ?? []);
+  const list = checkouts.flatMap((group) => {
+    const combined = combineCheckout(group);
+    return combined ? [combined] : [];
+  });
+  const storeIds = new Map(checkouts.map((group) => [group[0]!.checkoutId, group.map((order) => order.id)]));
   const current = activeOrder(list);
   const past = deliveredOrders(list);
 
@@ -57,7 +65,8 @@ export function OrdersBoard() {
     setBusy(true);
     setNotice(null);
     try {
-      await advanceStatus(order.id);
+      // Each store moves one step; a store already at the gate stays there.
+      await advanceCheckout(storeIds.get(order.checkoutId) ?? [order.id]);
     } catch (caught) {
       setNotice(errorMessage(caught));
     } finally {

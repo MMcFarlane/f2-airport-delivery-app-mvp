@@ -92,6 +92,8 @@ export {
   codeCharacters,
   confirmationTimeline,
   cookingLine,
+  preparingLine,
+  splitCheckoutTotals,
   courierCodeCopy,
   deliverToLabel,
   discountRowLabel,
@@ -126,6 +128,9 @@ export type { MenuTab } from './menu';
 export {
   PROGRESS_SEGMENTS,
   activeOrder,
+  combineCheckout,
+  groupCheckouts,
+  slowestOrder,
   arrivesAtLabel,
   canAdvanceStatus,
   deliveredOrders,

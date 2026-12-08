@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, type Href } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { restaurantHref } from '@/src/components/store/StoreScreen';
 import { LaterScreen } from '@/src/components/ui/LaterScreen';
 import { hasFoodImage, Photo } from '@/src/components/ui/Photo';
 import { createDataSource } from '@/src/data';
@@ -99,7 +100,7 @@ export function ItemDetail({ id }: { id: string }) {
         discountCode: applied?.code ?? null,
       });
       if (router.canGoBack()) router.back();
-      else router.replace(`/restaurant/${item.restaurantId}` as Href);
+      else router.replace(restaurantHref({ id: item.restaurantId }));
     } catch (caught) {
       setAddError(errorMessage(caught));
       setAdding(false);

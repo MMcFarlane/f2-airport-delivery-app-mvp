@@ -4,6 +4,7 @@ import type { Order, OrderStatus } from './types';
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'] as const;
 
 const PROGRESS: readonly OrderStatus[] = ['received', 'being_prepared', 'courier_on_the_way', 'at_gate'];
+const STATUS_ORDER: readonly OrderStatus[] = [...PROGRESS, 'delivered'];
 
 const STATUS_LABEL: Record<OrderStatus, string> = {
   received: 'RECEIVED',
@@ -88,4 +89,45 @@ export function reorderMessage(decisions: readonly ReorderDecision[]): string | 
   );
   const added = decisions.some((decision) => decision.outcome === 'add');
   return added ? `${reasons.join(' ')} Added the rest to your cart.` : reasons.join(' ');
+}
+
+/** The least advanced order of a checkout: the one the passenger is still waiting for. */
+export function slowestOrder(orders: readonly Order[]): Order | null {
+  let slowest: Order | null = null;
+  for (const order of orders) {
+    if (!slowest || STATUS_ORDER.indexOf(order.status) < STATUS_ORDER.indexOf(slowest.status)) slowest = order;
+  }
+  return slowest;
+}
+
+/**
+ * One checkout as a single order for the screens: every store's name and lines, the summed total, and the
+ * slowest store's status. The ID is the slowest store's order, so its courier view is the one that opens.
+ */
+export function combineCheckout(orders: readonly Order[]): Order | null {
+  const slowest = slowestOrder(orders);
+  if (!slowest || orders.length === 1) return slowest;
+  const first = orders[0]!;
+  return {
+    ...slowest,
+    restaurantName: orders.map((order) => order.restaurantName).join(' + '),
+    restaurantInitials: first.restaurantInitials,
+    restaurantColor: first.restaurantColor,
+    totalCents: orders.reduce((sum, order) => sum + order.totalCents, 0),
+    placedAt: first.placedAt,
+    summary: orders.map((order) => order.summary).filter(Boolean).join(', '),
+    deliveredAt: slowest.status === 'delivered' ? orders.map((order) => order.deliveredAt ?? '').sort().at(-1) || null : null,
+    lines: orders.flatMap((order) => order.lines),
+  };
+}
+
+/** Groups newest-first orders by checkout, keeping that order. */
+export function groupCheckouts(orders: readonly Order[]): Order[][] {
+  const groups = new Map<string, Order[]>();
+  for (const order of orders) {
+    const group = groups.get(order.checkoutId);
+    if (group) group.push(order);
+    else groups.set(order.checkoutId, [order]);
+  }
+  return [...groups.values()];
 }

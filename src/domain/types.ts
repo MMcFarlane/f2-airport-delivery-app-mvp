@@ -169,8 +169,12 @@ export type PassengerFix = Coordinates & {
 
 export type Order = {
   id: string;
+  /** Orders paid for together share a checkout ID and a confirmation code. A lone order's is its own ID. */
+  checkoutId: string;
   restaurantId: string;
   restaurantName: string;
+  /** Wingsnack orders are packed, not cooked. */
+  restaurantKind: RestaurantKind;
   restaurantInitials: string;
   restaurantColor: string;
   restaurantLocation: string | null;

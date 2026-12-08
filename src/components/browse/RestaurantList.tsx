@@ -1,7 +1,8 @@
-import { router, type Href } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { restaurantHref } from '@/src/components/store/StoreScreen';
 import { RestaurantCard } from '@/src/components/ui/RestaurantCard';
 import { Muted } from '@/src/components/ui/Screen';
 import {
@@ -121,7 +122,7 @@ export function RestaurantList({ initialQuery = '', initialHub = '', initialCate
               status={availabilityLabel(availability, window.deliverByClock)}
               statusTone={availability === 'full' ? 'ok' : availability}
               minutes={`${restaurant.fastestPrepMinutes} MIN`}
-              onPress={() => router.push(`/restaurant/${restaurant.id}` as Href)}
+              onPress={() => router.push(restaurantHref(restaurant))}
             />
           ))}
         </View>

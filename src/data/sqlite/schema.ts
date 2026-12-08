@@ -168,3 +168,9 @@ ALTER TABLE restaurants ADD COLUMN kind TEXT NOT NULL DEFAULT 'restaurant' CHECK
 ALTER TABLE menu_items ADD COLUMN department TEXT;
 ALTER TABLE menu_items ADD COLUMN tax_category TEXT NOT NULL DEFAULT 'food' CHECK (tax_category IN ('food', 'merchandise'));
 `;
+
+/** Version 9: orders paid for together share a checkout ID and one confirmation code. */
+export const CHECKOUT_SQL = `
+ALTER TABLE orders ADD COLUMN checkout_id TEXT;
+CREATE INDEX IF NOT EXISTS idx_orders_checkout ON orders(checkout_id);
+`;

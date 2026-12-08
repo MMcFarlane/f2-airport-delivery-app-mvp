@@ -8,8 +8,11 @@ import { createDataSource } from '@/src/data';
 import {
   cartArrival,
   codeCharacters,
+  combineCheckout,
   confirmationTimeline,
-  cookingLine,
+  formatClock,
+  preparingLine,
+  type OrderStatus,
   courierCodeCopy,
   demoOrderingNow,
   formatCents,
@@ -25,14 +28,16 @@ export function OrderConfirmed({ id }: { id: string }) {
   const loaded = useAsyncValue(async () => {
     if (!id) return null;
     const data = await createDataSource();
-    return data.orders.getOrder(id);
+    const orders = await data.orders.listCheckout(id);
+    const combined = combineCheckout(orders);
+    return combined ? { order: combined, stores: orders } : null;
   }, null);
 
   if (loaded.loading) return <LaterScreen title="Order" body="Loading your order." />;
   if (loaded.error) return <LaterScreen title="Order" body={loaded.error} />;
   if (!loaded.value) return <LaterScreen title="Order" body="That order is not on this phone." />;
 
-  const order = loaded.value;
+  const { order, stores } = loaded.value;
   const now = trip ? demoOrderingNow(new Date(trip.departureAt)) : new Date(order.placedAt);
   const steps = confirmationTimeline({
     now,
@@ -58,7 +63,12 @@ export function OrderConfirmed({ id }: { id: string }) {
         </View>
 
         <Text style={styles.title}>{placedTitle(order.passengerName)}</Text>
-        <Text style={styles.cooking}>{cookingLine(order.restaurantName, order.gate)}</Text>
+        <Text style={styles.cooking}>
+          {preparingLine(
+            stores.map((store) => ({ name: store.restaurantName, isStore: store.restaurantKind === 'store' })),
+            order.gate,
+          )}
+        </Text>
 
         <View style={styles.codeCard}>
           <Text style={styles.codeLabel}>Confirmation code</Text>
@@ -99,8 +109,23 @@ export function OrderConfirmed({ id }: { id: string }) {
           ))}
         </View>
 
+        {stores.length > 1 ? (
+          stores.map((store) => (
+            <View key={store.id} style={styles.summary}>
+              <View style={styles.storeCopy}>
+                <Text style={styles.storeName}>{store.restaurantName}</Text>
+                <Text style={styles.summaryItems}>{store.summary}</Text>
+                <Text style={styles.storeEta}>
+                  {statusLabel(store.status)} · at Gate {store.gate} ~
+                  {formatClock(cartArrival(now, store.lines.map((line) => line.prepMinutes)))}
+                </Text>
+              </View>
+              <Text style={styles.summaryTotal}>{formatCents(store.totalCents)}</Text>
+            </View>
+          ))
+        ) : null}
         <View style={styles.summary}>
-          <Text style={styles.summaryItems}>{summary}</Text>
+          <Text style={styles.summaryItems}>{stores.length > 1 ? 'Total paid' : summary}</Text>
           <Text style={styles.summaryTotal}>{formatCents(order.totalCents)}</Text>
         </View>
       </ScrollView>
@@ -132,6 +157,18 @@ export function OrderConfirmed({ id }: { id: string }) {
       </View>
     </SafeAreaView>
   );
+}
+
+const STATUS_WORDS: Record<OrderStatus, string> = {
+  received: 'RECEIVED',
+  being_prepared: 'PREPARING',
+  courier_on_the_way: 'ON THE WAY',
+  at_gate: 'AT GATE',
+  delivered: 'DELIVERED',
+};
+
+function statusLabel(status: OrderStatus): string {
+  return STATUS_WORDS[status];
 }
 
 function close() {
@@ -284,6 +321,15 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   summaryTotal: type.label,
+  storeCopy: {
+    flex: 1,
+    gap: 2,
+  },
+  storeName: type.label,
+  storeEta: {
+    ...type.badge,
+    color: colors.muted,
+  },
   actions: {
     paddingHorizontal: space.xl,
     paddingBottom: space.md,

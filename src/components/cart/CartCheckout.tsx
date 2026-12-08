@@ -25,6 +25,7 @@ import {
   orderItemSummary,
   parseTipCents,
   priceCart,
+  splitCheckoutTotals,
   spareCopy,
   spareMinutes,
   timeWindow,
@@ -48,7 +49,7 @@ export function CartCheckout() {
   const window = useOrderingWindow(trip);
   const { cart, loading, error, reload, setQuantity, setLineDiscount, setTip, clear } = useCart();
   const { profile, updateProfile, reload: reloadProfile } = useProfile();
-  const { createOrder } = useOrders();
+  const { createCheckout } = useOrders();
   const lines = cart?.lines ?? [];
   const tipCents = cart?.tipCents ?? 0;
   const discounts = useDiscountPercents(lines);
@@ -126,24 +127,31 @@ export function CartCheckout() {
       setLocating(true);
       const passengerLocation = await capturePassengerLocation();
       setLocating(false);
-      const order = await createOrder({
-        restaurantId: lines[0].restaurantId,
+      // One payment, one code; behind the scenes, one order per store, with totals that add up to the quote.
+      const totals = splitCheckoutTotals(
+        groups.map((group) => cartPriceLines(group.lines, percents)),
+        quote,
+      );
+      const [first] = await createCheckout({
         gate: trip.gate,
         passengerName: trip.passengerName,
-        totalCents: quote.totalCents,
-        summary: orderItemSummary(lines.map((line) => line.name)),
         status: 'being_prepared',
-        lines: lines.map((line) => ({
-          itemId: line.itemId,
-          name: line.name,
-          priceCents: line.priceCents,
-          quantity: line.quantity,
-          prepMinutes: line.prepMinutes,
-        })),
         passengerLocation,
+        orders: groups.map((group, index) => ({
+          restaurantId: group.restaurantId,
+          totalCents: totals[index]!,
+          summary: orderItemSummary(group.lines.map((line) => line.name)),
+          lines: group.lines.map((line) => ({
+            itemId: line.itemId,
+            name: line.name,
+            priceCents: line.priceCents,
+            quantity: line.quantity,
+            prepMinutes: line.prepMinutes,
+          })),
+        })),
       });
       await clear();
-      router.push(`/order/${order.id}` as Href);
+      router.push(`/order/${first!.id}` as Href);
     } catch (caught) {
       setActionError(errorMessage(caught));
       setLocating(false);

@@ -11,6 +11,7 @@ import { NeedGrid, type NeedTile } from '@/src/components/home/NeedGrid';
 import { RestaurantTile } from '@/src/components/home/RestaurantTile';
 import { TripBoard } from '@/src/components/home/TripBoard';
 import { WingsnackOriginals } from '@/src/components/home/WingsnackOriginals';
+import { restaurantHref, storeHref } from '@/src/components/store/StoreScreen';
 import { Muted } from '@/src/components/ui/Screen';
 import { notifyViewportChanged } from '@/src/components/ui/viewport';
 import {
@@ -37,13 +38,6 @@ import { colors, space } from '@/src/theme';
 const restaurantsHref = '/browse/restaurants' as Href;
 const featuredHref = '/browse/featured' as Href;
 const specialsHref = '/browse/specials' as Href;
-const WINGSNACK_ID = 'wingsnack';
-
-// Until the store screens land (Phase 15), store tiles open the Wingsnack menu on a department tab.
-function storeHref(department: StoreDepartment | null): Href {
-  const tab = department ? `?tab=${encodeURIComponent(`category:${storeDepartmentTitles[department]}`)}` : '';
-  return `/restaurant/${WINGSNACK_ID}${tab}` as Href;
-}
 
 function placesLabel(count: number): string {
   return count === 1 ? '1 PLACE' : `${count} PLACES`;
@@ -181,7 +175,7 @@ export default function HomeScreen() {
                     name={restaurant.name}
                     minutes={`${restaurant.fastestPrepMinutes} MIN`}
                     tooLate={tooLate}
-                    onPress={() => router.push(`/restaurant/${restaurant.id}` as Href)}
+                    onPress={() => router.push(restaurantHref(restaurant))}
                   />
                 );
               })}

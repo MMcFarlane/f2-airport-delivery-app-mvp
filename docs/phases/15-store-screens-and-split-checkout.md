@@ -1,6 +1,15 @@
 # Phase 15 — Store screens and split checkout
 
-Status: Planned. Ships in TestFlight build 4.
+Status: Done in code (December 8, 2026), checked on web. Ships in TestFlight build 4.
+
+What was built, and where it differs from the plan below:
+
+- **The store page** is `app/store/[department].tsx` and `src/components/store/StoreScreen.tsx`. It shows the yellow header with the wings logo, the serving hub, the delivery range to the gate and a search, then department chips and a two-column grid of products. Bundles sit on their department's shelf, ahead of single items. `?q=` opens it already searched; Browse uses that.
+- **Links:** `restaurantHref` and `storeHref` (exported from `StoreScreen.tsx`) send Wingsnack to the store from Home, the Restaurants list, item detail's back button and Browse. Browse has a yellow "Wingsnack store" card with the item count, which follows the search and chips.
+- **Split checkout:** `orders.checkout_id` (database version 9). `createCheckout` writes one order per store in one transaction, sharing one code. `splitCheckoutTotals` gives each store its own food and shares the tax (by each store's own tax), gate fee and tip (evenly) so the totals add up to the amount paid, to the cent.
+- **Screens:** `combineCheckout` shows a checkout as one order wherever orders are listed. The confirmation screen says who is cooking and who is packing, and adds a row per store with its status, arrival time and amount. On the Orders tab, "Advance" moves every store in the checkout one step.
+- **Courier view:** the combined order's ID is the slowest store's order, so "Courier view" opens that one.
+- **Checked:** a Wingsnack Flight Box and a Draft beer from Atlanta Stillhouse paid $29.79 once, with one code. That made two orders, $17.33 and $12.46.
 
 Depends on [14-home.md](14-home.md).
 
