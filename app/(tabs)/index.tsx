@@ -11,7 +11,7 @@ import { RestaurantTile } from '@/src/components/home/RestaurantTile';
 import { TripBoard } from '@/src/components/home/TripBoard';
 import { Muted } from '@/src/components/ui/Screen';
 import { notifyViewportChanged } from '@/src/components/ui/viewport';
-import { cartItemCount, dayPartGreeting, demoOrderingClock, formatCents, type MenuItem } from '@/src/domain';
+import { cartItemCount, formatCents, type MenuItem } from '@/src/domain';
 import { errorMessage } from '@/src/hooks/error-message';
 import { useCart } from '@/src/hooks/useCart';
 import { useCatalog } from '@/src/hooks/useCatalog';
@@ -61,16 +61,14 @@ export default function HomeScreen() {
         onScroll={notifyViewportChanged}
         scrollEventThrottle={100}>
         <HomeHeader
-          greeting={dayPartGreeting(demoOrderingClock.hour)}
-          name={name}
           cartCount={cartCount}
-          onAccount={() => router.navigate('/account' as Href)}
           onSearch={() => router.navigate('/browse')}
           onCart={() => router.navigate('/cart' as Href)}
         />
 
         {window && trip ? (
           <TripBoard
+            passengerName={name}
             gate={trip.gate}
             boarding={window.boardingClock}
             departs={window.departureClock}

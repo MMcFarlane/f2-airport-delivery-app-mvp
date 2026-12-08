@@ -140,7 +140,7 @@ Home stays active on Home. Browse stays active on the hub and the three list scr
 | 9. Mock pass | [phases/09-mock-pass.md](phases/09-mock-pass.md) | Dropped. The stakeholder validated the app on TestFlight |
 | 10. Concourse-wide Places seed | [phases/10-concourse-seed.md](phases/10-concourse-seed.md) | Done |
 | 11. Photos | [phases/11-photos.md](phases/11-photos.md) | Done |
-| 12. Wingsnack brand | [phases/12-brand.md](phases/12-brand.md) | Planned (build 4) |
+| 12. Wingsnack brand | [phases/12-brand.md](phases/12-brand.md) | Done in code; device check in build 4 |
 | 13. Wingsnack store data | [phases/13-wingsnack-store-data.md](phases/13-wingsnack-store-data.md) | Planned (build 4) |
 | 14. Home redesign | [phases/14-home.md](phases/14-home.md) | Planned (build 4) |
 | 15. Store screens and split checkout | [phases/15-store-screens-and-split-checkout.md](phases/15-store-screens-and-split-checkout.md) | Planned (build 4) |

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, type } from '@/src/theme';
 
 type TripBoardProps = {
+  passengerName: string;
   gate: string;
   boarding: string;
   departs: string;
@@ -12,13 +13,13 @@ type TripBoardProps = {
   onEdit: () => void;
 };
 
-export function TripBoard({ gate, boarding, departs, deliverBy, minutesLeft, onEdit }: TripBoardProps) {
+export function TripBoard({ passengerName, gate, boarding, departs, deliverBy, minutesLeft, onEdit }: TripBoardProps) {
   const left = minutesLeft === 1 ? '1 min left' : `${minutesLeft} min left`;
 
   return (
     <View style={styles.card}>
       <View style={styles.top}>
-        <Text style={styles.kicker}>Your trip</Text>
+        <Text style={styles.kicker}>{passengerName ? `${passengerName}'s trip` : 'Your trip'}</Text>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Edit trip"

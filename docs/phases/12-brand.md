@@ -1,6 +1,13 @@
 # Phase 12 — Wingsnack brand
 
-Status: Planned. Ships in TestFlight build 4.
+Status: Done in code (December 8, 2026). Checked on web; the icon and splash are checked once TestFlight build 4 is on Ross's iPhone. Ships in TestFlight build 4.
+
+What was built:
+
+- `npm run brand:assets` (`scripts/brand-assets.ts`) makes every icon, the splash image, the favicon and `assets/images/wingsnack-wings.png` from the source logo. Re-run it when the vector or higher-resolution logo arrives. The medallion crop is measured in that script.
+- The icon and the Android adaptive icon background are ink `#111111`, and so is the splash screen background. The splash image is 260 pt wide.
+- `src/components/ui/WingsnackLogo.tsx` draws the wings and the wordmark. The Home header uses it, and so does the welcome screen, which had the old yellow plane mark.
+- The passenger's name moved to the trip card title ("JORDAN'S TRIP") in this phase, not Phase 14, so Home never loses it.
 
 Depends on [11-photos.md](11-photos.md).
 

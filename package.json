@@ -29,9 +29,11 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
+    "pngjs": "^7.0.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
@@ -44,6 +46,7 @@
     "seed:places": "tsx scripts/seed-places.ts",
     "seed:departures": "tsx scripts/seed-departures.ts",
     "fetch:food-photos": "tsx scripts/fetch-food-photos.ts",
+    "brand:assets": "tsx scripts/brand-assets.ts",
     "lint": "expo lint"
   },
   "private": true

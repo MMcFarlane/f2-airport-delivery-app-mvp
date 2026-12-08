@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { WingsnackLogo } from '@/src/components/ui/WingsnackLogo';
 import { colors, radii, space, type } from '@/src/theme';
 
 const board = [
@@ -25,12 +26,7 @@ export function WelcomeScreen({ onContinueAsGuest }: WelcomeScreenProps) {
         showsVerticalScrollIndicator={false}
         style={styles.screen}>
         <SafeAreaView edges={['top']} style={styles.hero}>
-          <View style={styles.brand}>
-            <View style={styles.mark}>
-              <Ionicons name="airplane" size={26} color={colors.ink} />
-            </View>
-            <Text style={styles.wordmark}>wingsnack</Text>
-          </View>
+          <WingsnackLogo size={40} tone="light" />
 
           <Text style={styles.headline}>
             Food to your gate,{'\n'}
@@ -121,26 +117,6 @@ const styles = StyleSheet.create({
     paddingTop: space.sm,
     paddingBottom: 36,
     gap: space.xl,
-  },
-  brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  mark: {
-    width: 52,
-    height: 52,
-    borderRadius: 16,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  wordmark: {
-    color: colors.surface,
-    fontSize: 34,
-    lineHeight: 40,
-    fontWeight: '800',
-    letterSpacing: -1.1,
   },
   headline: {
     color: colors.surface,

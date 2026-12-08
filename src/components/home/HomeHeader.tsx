@@ -1,27 +1,22 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, type } from '@/src/theme';
+import { WingsnackLogo } from '@/src/components/ui/WingsnackLogo';
+import { colors } from '@/src/theme';
 
 type HomeHeaderProps = {
-  greeting: string;
-  name: string;
   cartCount: number;
-  onAccount: () => void;
   onSearch: () => void;
   onCart: () => void;
 };
 
-export function HomeHeader({ greeting, name, cartCount, onAccount, onSearch, onCart }: HomeHeaderProps) {
+export function HomeHeader({ cartCount, onSearch, onCart }: HomeHeaderProps) {
   const cartLabel = cartCount === 1 ? 'Cart, 1 item' : `Cart, ${cartCount} items`;
 
   return (
     <View style={styles.row}>
-      <View style={styles.copy}>
-        <Text style={styles.greeting}>{greeting}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Account" onPress={onAccount}>
-          <Text style={styles.name}>{name}</Text>
-        </Pressable>
+      <View style={styles.brand}>
+        <WingsnackLogo size={30} />
       </View>
       <Pressable
         accessibilityRole="button"
@@ -49,18 +44,12 @@ export function HomeHeader({ greeting, name, cartCount, onAccount, onSearch, onC
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
+    alignItems: 'center',
     gap: 10,
   },
-  copy: {
+  brand: {
     flex: 1,
-    gap: 0,
   },
-  greeting: {
-    ...type.body,
-    fontSize: 16,
-  },
-  name: type.title,
   search: {
     width: 44,
     height: 44,
