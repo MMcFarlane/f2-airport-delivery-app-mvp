@@ -91,7 +91,7 @@ Taken from the mocks. A 15:40 departure is the reference case.
 - Items and restaurants that miss the window stay visible and are marked too late. Their add button is disabled.
 - FLY10 is 10% off the item it was applied to.
 - Gate delivery fee is $2.49.
-- Tax is 8% of discounted food only. Fee and tip are not taxed.
+- Tax is 8% of discounted food only. Fee and tip are not taxed. From Phase 13: 8% on food and 4% on Wingsnack merchandise.
 - Tip presets are $2, $3, $5, and Other. The default is $3.
 - A looked-up flight stores flight number, airline, status, departure instant, and gate on the local trip. A gate from SkyLink is marked `skylink`; a typed gate is `manual` and is never replaced. An unpublished SkyLink gate stays editable. The time window uses the stored departure instant, so it still works if the network drops.
 
@@ -105,7 +105,7 @@ Cart is not a tab. The header bag on Home and Featured items opens it, as does t
 
 | Screen | Artboard |
 | --- | --- |
-| Home | `artboards/home/Departure board@1x.png` |
+| Home | `artboards/home/Departure board@1x.png`; from Phase 14, `artboards/home/Home · Wingsnack store@1x.png` |
 | Trip sheet | `artboards/departure_and_food_order/Trip setup pop-up@1x.png` |
 | Restaurant menu | `artboards/departure_and_food_order/Restaurant menu@1x.png` |
 | Item detail | `artboards/departure_and_food_order/Item detail@1x.png` |
@@ -140,6 +140,12 @@ Home stays active on Home. Browse stays active on the hub and the three list scr
 | 9. Mock pass | [phases/09-mock-pass.md](phases/09-mock-pass.md) | Dropped. The stakeholder validated the app on TestFlight |
 | 10. Concourse-wide Places seed | [phases/10-concourse-seed.md](phases/10-concourse-seed.md) | Done |
 | 11. Photos | [phases/11-photos.md](phases/11-photos.md) | Done |
+| 12. Wingsnack brand | [phases/12-brand.md](phases/12-brand.md) | Planned (build 4) |
+| 13. Wingsnack store data | [phases/13-wingsnack-store-data.md](phases/13-wingsnack-store-data.md) | Planned (build 4) |
+| 14. Home redesign | [phases/14-home.md](phases/14-home.md) | Planned (build 4) |
+| 15. Store screens and split checkout | [phases/15-store-screens-and-split-checkout.md](phases/15-store-screens-and-split-checkout.md) | Planned (build 4) |
+| 16. Active order on Home | [phases/16-active-order.md](phases/16-active-order.md) | Planned (build 5) |
+| 17. Check your connection | [phases/17-check-flight.md](phases/17-check-flight.md) | Planned (build 5) |
 
 ## External APIs
 
