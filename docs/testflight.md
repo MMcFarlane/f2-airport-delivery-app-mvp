@@ -1,6 +1,6 @@
 # TestFlight release routine
 
-How to get a new iOS build to testers. Bundle ID: `com.f2delivers.wingsnack`. App name in App Store Connect: **Airport Delivery**.
+How to get a new iOS build to testers. Bundle ID: `com.f2delivers.wingsnack`. App name in App Store Connect: **Airport Delivery**. The name on the phone is **Wingsnack** from build 4.
 
 ## Once per project (done)
 
@@ -23,6 +23,7 @@ How to get a new iOS build to testers. Bundle ID: `com.f2delivers.wingsnack`. Ap
    npx expo install --check
    ```
    It must say "Dependencies are up to date". If not, run `npx expo install --fix` and commit. Build 2 skipped this and crashed at launch: expo-image was newer than expo, and iOS refused to load the app.
+   If `--fix` exits with an error saying it "Cannot automatically write to dynamic config", a package added a config plugin. Add the plugin's name to `plugins` in `app.json`, because `app.config.ts` can't be edited automatically, then run it again.
 2. **Build and upload.**
    ```bash
    npx eas-cli@latest build --platform ios --profile production --auto-submit
