@@ -14,6 +14,9 @@ import {
   reorderMessage,
   combineCheckout,
   groupCheckouts,
+  activeStripLine,
+  pillStatusLabel,
+  slowestOrder,
 } from './orders';
 import type { Order } from './types';
 
@@ -131,5 +134,28 @@ describe('checkouts', () => {
     assert.equal(combined.totalCents, 6184);
     assert.equal(combined.summary, 'Burger, Coca-Cola');
     assert.equal(combineCheckout(groups[1]!), alone);
+  });
+});
+
+describe('active order on Home', () => {
+  it('names the store still working on it, cooking or packing', () => {
+    const burger = { name: 'Runway Burger', isStore: false };
+    const wingsnack = { name: 'Wingsnack', isStore: true };
+    assert.equal(activeStripLine('7K4Q', 'being_prepared', burger), '7K4Q · Runway Burger is cooking');
+    assert.equal(activeStripLine('7K4Q', 'being_prepared', wingsnack), '7K4Q · Wingsnack is packing');
+    assert.equal(activeStripLine('7K4Q', 'received', burger), '7K4Q · Runway Burger has your order');
+    assert.equal(activeStripLine('7K4Q', 'courier_on_the_way', burger), '7K4Q · Courier on the way');
+    assert.equal(activeStripLine('7K4Q', 'at_gate', wingsnack), '7K4Q · Your courier is at the gate');
+  });
+
+  it('gives the pill a short status', () => {
+    assert.equal(pillStatusLabel('being_prepared'), 'Preparing');
+    assert.equal(pillStatusLabel('courier_on_the_way'), 'On the way');
+  });
+
+  it('breaks a tie on status by the longest prep', () => {
+    const quick = order({ id: 'q', status: 'being_prepared', lines: [{ itemId: null, name: 'Coke', priceCents: 375, quantity: 1, prepMinutes: 5 }] });
+    const slow = order({ id: 's', status: 'being_prepared', lines: [{ itemId: null, name: 'Burger', priceCents: 1450, quantity: 1, prepMinutes: 12 }] });
+    assert.equal(slowestOrder([quick, slow])?.id, 's');
   });
 });

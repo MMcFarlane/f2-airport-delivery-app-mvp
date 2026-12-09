@@ -1,4 +1,5 @@
-import { calendarDay, formatClock } from './clock';
+import { calendarDay, demoOrderingNow, formatClock } from './clock';
+import { cartArrival } from './time-window';
 import type { Order, OrderStatus } from './types';
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'] as const;
@@ -91,11 +92,14 @@ export function reorderMessage(decisions: readonly ReorderDecision[]): string | 
   return added ? `${reasons.join(' ')} Added the rest to your cart.` : reasons.join(' ');
 }
 
-/** The least advanced order of a checkout: the one the passenger is still waiting for. */
+/** The least advanced order of a checkout: the one the passenger is still waiting for. On a tie, the longest prep. */
 export function slowestOrder(orders: readonly Order[]): Order | null {
+  const longest = (order: Order) => Math.max(0, ...order.lines.map((line) => line.prepMinutes));
   let slowest: Order | null = null;
   for (const order of orders) {
-    if (!slowest || STATUS_ORDER.indexOf(order.status) < STATUS_ORDER.indexOf(slowest.status)) slowest = order;
+    const step = STATUS_ORDER.indexOf(order.status);
+    const best = slowest ? STATUS_ORDER.indexOf(slowest.status) : Infinity;
+    if (!slowest || step < best || (step === best && longest(order) > longest(slowest))) slowest = order;
   }
   return slowest;
 }
@@ -130,4 +134,45 @@ export function groupCheckouts(orders: readonly Order[]): Order[][] {
     else groups.set(order.checkoutId, [order]);
   }
   return [...groups.values()];
+}
+
+/** When the order should reach the gate: the demo clock, or when it was placed, plus its longest prep. */
+export function orderArrivalClock(order: Pick<Order, 'placedAt' | 'lines'>, departureAt: string | null | undefined): string {
+  const now = departureAt ? demoOrderingNow(new Date(departureAt)) : new Date(order.placedAt);
+  return formatClock(cartArrival(now, order.lines.map((line) => line.prepMinutes)));
+}
+
+const PILL_WORDS: Record<OrderStatus, string> = {
+  received: 'Received',
+  being_prepared: 'Preparing',
+  courier_on_the_way: 'On the way',
+  at_gate: 'At gate',
+  delivered: 'Delivered',
+};
+
+/** The floating pill's status word: "Preparing". */
+export function pillStatusLabel(status: OrderStatus): string {
+  return PILL_WORDS[status];
+}
+
+/**
+ * The trip card's order strip, named for the store the passenger is still waiting on:
+ * "7K4Q · Runway Burger is cooking", or "is packing" for Wingsnack.
+ */
+export function activeStripLine(
+  code: string,
+  status: OrderStatus,
+  store: { name: string; isStore: boolean },
+): string {
+  const what =
+    status === 'received'
+      ? `${store.name} has your order`
+      : status === 'being_prepared'
+        ? `${store.name} is ${store.isStore ? 'packing' : 'cooking'}`
+        : status === 'courier_on_the_way'
+          ? 'Courier on the way'
+          : status === 'at_gate'
+            ? 'Your courier is at the gate'
+            : 'Delivered';
+  return `${code} · ${what}`;
 }

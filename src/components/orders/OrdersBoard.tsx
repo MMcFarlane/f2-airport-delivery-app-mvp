@@ -13,12 +13,10 @@ import {
   combineCheckout,
   groupCheckouts,
   canAdvanceStatus,
-  cartArrival,
   deliveredOrders,
-  demoOrderingNow,
   formatCents,
-  formatClock,
   inProgressLabel,
+  orderArrivalClock,
   pastOrderMeta,
   planReorder,
   PROGRESS_SEGMENTS,
@@ -117,7 +115,7 @@ export function OrdersBoard() {
         {current ? (
           <ActiveCard
             order={current}
-            clock={arrivalClock(current, trip?.departureAt)}
+            clock={orderArrivalClock(current, trip?.departureAt)}
             busy={busy}
             onAdvance={() => void advance(current)}
           />
@@ -139,16 +137,6 @@ export function OrdersBoard() {
 
       {receipt ? <ReceiptSheet order={receipt} onClose={() => setReceipt(null)} /> : null}
     </SafeAreaView>
-  );
-}
-
-function arrivalClock(order: Order, departureAt: string | undefined): string {
-  const now = departureAt ? demoOrderingNow(new Date(departureAt)) : new Date(order.placedAt);
-  return formatClock(
-    cartArrival(
-      now,
-      order.lines.map((line) => line.prepMinutes),
-    ),
   );
 }
 

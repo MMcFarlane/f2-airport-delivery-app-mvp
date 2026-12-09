@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { createDataSource } from '@/src/data';
 import type { CreateCheckoutInput, CreateOrderInput } from '@/src/data/repositories';
 
+import { notifyOrdersChanged } from './useActiveCheckout';
 import { useAsyncValue } from './useAsyncValue';
 
 export function useOrders() {
@@ -16,6 +17,7 @@ export function useOrders() {
       const data = await createDataSource();
       const order = await data.orders.createOrder(input);
       setValue(await data.orders.listOrders());
+      notifyOrdersChanged();
       return order;
     },
     [setValue],
@@ -26,6 +28,7 @@ export function useOrders() {
       const data = await createDataSource();
       const created = await data.orders.createCheckout(input);
       setValue(await data.orders.listOrders());
+      notifyOrdersChanged();
       return created;
     },
     [setValue],
@@ -37,6 +40,7 @@ export function useOrders() {
       const data = await createDataSource();
       for (const id of orderIds) await data.orders.advanceStatus(id);
       setValue(await data.orders.listOrders());
+      notifyOrdersChanged();
     },
     [setValue],
   );
@@ -46,6 +50,7 @@ export function useOrders() {
       const data = await createDataSource();
       const order = await data.orders.advanceStatus(id);
       setValue(await data.orders.listOrders());
+      notifyOrdersChanged();
       return order;
     },
     [setValue],

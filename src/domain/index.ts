@@ -128,6 +128,9 @@ export type { MenuTab } from './menu';
 export {
   PROGRESS_SEGMENTS,
   activeOrder,
+  activeStripLine,
+  orderArrivalClock,
+  pillStatusLabel,
   combineCheckout,
   groupCheckouts,
   slowestOrder,

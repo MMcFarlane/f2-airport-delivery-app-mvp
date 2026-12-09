@@ -15,11 +15,15 @@ import { restaurantHref, storeHref } from '@/src/components/store/StoreScreen';
 import { Muted } from '@/src/components/ui/Screen';
 import { notifyViewportChanged } from '@/src/components/ui/viewport';
 import {
+  activeStripLine,
   cartItemCount,
   formatCents,
   isFeaturedFood,
   isStoreItem,
   minutesRangeLabel,
+  orderArrivalClock,
+  progressFilled,
+  PROGRESS_SEGMENTS,
   restaurantInCategory,
   storeDepartmentTitles,
   wingsnackRoute,
@@ -28,6 +32,7 @@ import {
   type StoreDepartment,
 } from '@/src/domain';
 import { errorMessage } from '@/src/hooks/error-message';
+import { useActiveCheckout } from '@/src/hooks/useActiveCheckout';
 import { useCart } from '@/src/hooks/useCart';
 import { useCatalog } from '@/src/hooks/useCatalog';
 import { useOrderingWindow } from '@/src/hooks/useOrderingWindow';
@@ -48,10 +53,12 @@ export default function HomeScreen() {
   const { profile } = useProfile();
   const catalog = useCatalog();
   const { cart, addLine, reload: reloadCart } = useCart();
+  const { active, reload: reloadActive } = useActiveCheckout();
   useFocusEffect(
     useCallback(() => {
       void reloadCart();
-    }, [reloadCart]),
+      reloadActive();
+    }, [reloadCart, reloadActive]),
   );
   const [addingId, setAddingId] = useState<string | null>(null);
   const [addError, setAddError] = useState<string | null>(null);
@@ -150,6 +157,21 @@ export default function HomeScreen() {
             deliverBy={window.deliverByClock}
             minutesLeft={window.minutesLeft}
             onEdit={openSheet}
+            activeOrder={
+              active
+                ? {
+                    line: activeStripLine(active.order.code, active.order.status, {
+                      name: active.slowest.restaurantName,
+                      isStore: active.slowest.restaurantKind === 'store',
+                    }),
+                    gate: active.order.gate,
+                    clock: orderArrivalClock(active.order, trip.departureAt),
+                    filled: progressFilled(active.order.status),
+                    segments: PROGRESS_SEGMENTS,
+                    onPress: () => router.push(`/order/${active.order.id}` as Href),
+                  }
+                : null
+            }
           />
         ) : null}
 
@@ -258,7 +280,8 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: space.xl,
-    paddingBottom: 40,
+    // Room for the floating order pill over the tab bar.
+    paddingBottom: 96,
     gap: space.xl,
   },
 });
