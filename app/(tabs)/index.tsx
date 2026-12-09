@@ -64,7 +64,7 @@ export default function HomeScreen() {
   const [addError, setAddError] = useState<string | null>(null);
   const window = useOrderingWindow(trip);
   const cartCount = cartItemCount(cart?.lines ?? []);
-  const name = trip?.passengerName || profile?.name || 'Jordan';
+  const name = trip?.passengerName || profile?.name || 'Ross';
 
   // Wingsnack leads the Restaurants row; everything else keeps its fastest-first order.
   const restaurants = useMemo(

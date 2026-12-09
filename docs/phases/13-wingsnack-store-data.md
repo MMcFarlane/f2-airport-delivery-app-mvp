@@ -1,6 +1,6 @@
 # Phase 13 — Wingsnack store: data and delivery rules
 
-Status: Done in code (December 8, 2026), checked on web. The catalog is a draft for Ross to edit. Ships in TestFlight build 4.
+Status: Done (December 8, 2026). Ross reviewed the draft catalog and approved it with no changes. Ships in TestFlight build 4.
 
 What was built, and where it differs from the plan below:
 
@@ -93,4 +93,4 @@ Use the same approach as Phase 11: licensed stock, bundled, picked per item, wit
 
 ## Open
 
-- **Catalog review.** Ross edits and approves the item list and prices.
+- **Catalog review.** Done: Ross approved the list and prices as drafted.

@@ -60,7 +60,7 @@ export function TripProvider({ children, sheetEnabled = true }: { children: Reac
             key={trip?.departureAt ?? 'new'}
             trip={trip}
             departures={departures.value}
-            defaultName={profileState.profile?.name ?? 'Jordan'}
+            defaultName={profileState.profile?.name ?? 'Ross'}
             onSave={saveTrip}
           />
         ) : null}

@@ -202,3 +202,14 @@ CREATE TABLE IF NOT EXISTS flight_arrivals (
   PRIMARY KEY (flight_number, arrival_date)
 );
 `;
+
+/**
+ * Version 11: the demo passenger is Ross, not Jordan. Renames only the seeded defaults, so a name that
+ * someone typed in stays as it is.
+ */
+export const DEMO_NAME_SQL = `
+UPDATE profile SET name = 'Ross' WHERE name = 'Jordan';
+UPDATE profile SET email = 'ross@example.com' WHERE email = 'jordan@example.com';
+UPDATE trip SET passenger_name = 'Ross' WHERE passenger_name = 'Jordan';
+UPDATE orders SET passenger_name = 'Ross' WHERE passenger_name = 'Jordan';
+`;

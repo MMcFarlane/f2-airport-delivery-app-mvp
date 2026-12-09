@@ -517,7 +517,7 @@ export async function seedFixtures(db: SQLiteDatabase): Promise<void> {
   await db.runAsync(
     `INSERT INTO profile (
       id, name, email, phone, card_brand, card_last4, dietary, order_updates, boarding_reminders, deals
-    ) VALUES (1, 'Jordan', 'jordan@example.com', '(555) 010-0142', 'Visa', '4242', ?, 1, 1, 0)`,
+    ) VALUES (1, 'Ross', 'ross@example.com', '(555) 010-0142', 'Visa', '4242', ?, 1, 1, 0)`,
     JSON.stringify(['Vegetarian', 'Nut allergy']),
   );
 
@@ -529,7 +529,7 @@ export async function seedFixtures(db: SQLiteDatabase): Promise<void> {
       `INSERT INTO orders (
         id, restaurant_id, restaurant_name, status, code, gate, passenger_name,
         total_cents, placed_at, summary, delivered_at
-      ) VALUES (?, ?, ?, 'delivered', ?, ?, 'Jordan', ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, 'delivered', ?, ?, 'Ross', ?, ?, ?, ?)`,
       order.id,
       order.restaurantId,
       restaurant?.name ?? order.restaurantId,
@@ -616,7 +616,7 @@ export async function insertDemoActiveOrder(db: SQLiteDatabase): Promise<void> {
     `INSERT INTO orders (
       id, restaurant_id, restaurant_name, status, code, gate, passenger_name,
       total_cents, placed_at, summary, delivered_at
-    ) VALUES (?, ?, ?, 'being_prepared', ?, ?, 'Jordan', ?, ?, ?, NULL)`,
+    ) VALUES (?, ?, ?, 'being_prepared', ?, ?, 'Ross', ?, ?, ?, NULL)`,
     demoActiveOrder.id,
     demoActiveOrder.restaurantId,
     restaurant.name,

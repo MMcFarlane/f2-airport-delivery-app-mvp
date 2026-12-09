@@ -32,6 +32,7 @@ Home matches `artboards/home/Departure board@1x.png`, except its fourth tab. Tha
 ## What this build includes
 
 - Local fixture catalog that matches the artboards (Runway Burger, Gate Café, Jetstream Juice, FLY10, Visa ending 4242, three past orders).
+- The demo passenger is **Ross** (the stakeholder), not the artboards' Jordan, from December 8, 2026. Database version 11 renames a seeded Jordan on existing installs, and leaves a name someone typed alone.
 - Optional Google Places seed for real ATL restaurants on every concourse (138 as of October 28, 2026), each placed on a concourse.
 - Photos: Google Places covers for real restaurants, loaded only when a card is on screen, with the author credit and a View on Google Maps link; bundled stock photos for every dish (52 dish photos, 15 fixture photos).
 - Live SkyLink ATL departures board on launch, and a gate lookup that fills the gate when it has been published.
@@ -141,7 +142,7 @@ Home stays active on Home. Browse stays active on the hub and the three list scr
 | 10. Concourse-wide Places seed | [phases/10-concourse-seed.md](phases/10-concourse-seed.md) | Done |
 | 11. Photos | [phases/11-photos.md](phases/11-photos.md) | Done |
 | 12. Wingsnack brand | [phases/12-brand.md](phases/12-brand.md) | Done in code; device check in build 4 |
-| 13. Wingsnack store data | [phases/13-wingsnack-store-data.md](phases/13-wingsnack-store-data.md) | Done in code; catalog awaiting Ross's edits |
+| 13. Wingsnack store data | [phases/13-wingsnack-store-data.md](phases/13-wingsnack-store-data.md) | Done; catalog approved by Ross as drafted |
 | 14. Home redesign | [phases/14-home.md](phases/14-home.md) | Done in code; device check in build 4 |
 | 15. Store screens and split checkout | [phases/15-store-screens-and-split-checkout.md](phases/15-store-screens-and-split-checkout.md) | Done in code; device check in build 4 |
 | 16. Active order on Home | [phases/16-active-order.md](phases/16-active-order.md) | Done in code; device check in build 5 |
