@@ -467,5 +467,320 @@
     "source": "Pexels",
     "url": "https://www.pexels.com/photo/selective-focus-of-beer-glass-and-fried-chicken-20329559/",
     "photographer": "Doğu Tuncer"
+  },
+  {
+    "key": "ws-flight-box",
+    "dish": "Flight Box",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/fresh-sandwich-and-salad-box-with-crispy-chips-34644335/",
+    "photographer": "Novkov Visuals"
+  },
+  {
+    "key": "ws-breakfast-box",
+    "dish": "Breakfast Box",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/croissant-with-butter-1510684/",
+    "photographer": "Valeria Boltneva"
+  },
+  {
+    "key": "ws-veggie-wrap-box",
+    "dish": "Veggie Wrap Box",
+    "source": "Unsplash",
+    "url": "https://images.unsplash.com/photo-1563282397-cdc218eccfda?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "photographer": "Michu Đăng Quang"
+  },
+  {
+    "key": "ws-chicken-caesar-box",
+    "dish": "Chicken Caesar Box",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-chicken-caesar-box.jpg",
+    "photographer": "Wingsnack (AI-generated)"
+  },
+  {
+    "key": "ws-snack-box",
+    "dish": "Snack Box",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/an-assortment-of-healthy-snacks-in-plastic-containers-5852457/",
+    "photographer": "Antoni Shkraba"
+  },
+  {
+    "key": "ws-kids-box",
+    "dish": "Kids Box",
+    "source": "Unsplash",
+    "url": "https://images.unsplash.com/photo-1557275357-072087771588?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "photographer": "Freddy G"
+  },
+  {
+    "key": "ws-coca-cola",
+    "dish": "Coca-Cola 20 oz",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-shot-of-a-soft-drink-with-ice-cubes-8879622/",
+    "photographer": "Ron Lach"
+  },
+  {
+    "key": "ws-diet-coke",
+    "dish": "Diet Coke 20 oz",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/a-glass-of-fizzy-drink-11477545/",
+    "photographer": "Towfiqu barbhuiya"
+  },
+  {
+    "key": "ws-sprite",
+    "dish": "Sprite 20 oz",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/a-glass-of-soda-with-sliced-limes-9996446/",
+    "photographer": "Engin Akyurt"
+  },
+  {
+    "key": "ws-dasani",
+    "dish": "Dasani water 1 L",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-plastic-bottles-with-green-caps-31699476/",
+    "photographer": "Patrick"
+  },
+  {
+    "key": "ws-frappuccino",
+    "dish": "Starbucks Frappuccino",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/clear-drinking-glasses-with-iced-coffee-4728009/",
+    "photographer": "Royston D souza"
+  },
+  {
+    "key": "ws-red-bull",
+    "dish": "Red Bull 12 oz",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/top-view-of-a-cans-5703498/",
+    "photographer": "Vinícius Caricatte"
+  },
+  {
+    "key": "ws-doritos",
+    "dish": "Doritos Nacho Cheese",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/unhealthy-chips-in-macro-photography-7033831/",
+    "photographer": "Tima Miroshnichenko"
+  },
+  {
+    "key": "ws-lays",
+    "dish": "Lay's Classic",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-crispy-golden-potato-chips-34466116/",
+    "photographer": "Caleb Oquendo"
+  },
+  {
+    "key": "ws-pringles",
+    "dish": "Pringles Original",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-photo-of-potato-chips-8344911/",
+    "photographer": "Terrance Barksdale"
+  },
+  {
+    "key": "ws-trail-mix",
+    "dish": "Planters trail mix",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/full-shot-of-various-nuts-12955793/",
+    "photographer": "Atlantic Ambience"
+  },
+  {
+    "key": "ws-clif-bar",
+    "dish": "Clif Bar",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-photo-of-chocolate-with-nuts-13111782/",
+    "photographer": "Towfiqu barbhuiya"
+  },
+  {
+    "key": "ws-jerky",
+    "dish": "Beef jerky",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/sliced-cured-meat-in-a-bowl-5237009/",
+    "photographer": "Jeff Siepman"
+  },
+  {
+    "key": "ws-sour-gummy-mix",
+    "dish": "Sour gummy mix",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/sour-tapes-in-close-up-photography-7110203/",
+    "photographer": "Tara Winstead"
+  },
+  {
+    "key": "ws-snickers",
+    "dish": "Snickers",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/stacked-sliced-chocolate-bars-4187496/",
+    "photographer": "Polina Tankilevitch"
+  },
+  {
+    "key": "ws-mms",
+    "dish": "M&M's Peanut",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/vibrant-candies-in-glass-bowl-at-celebration-37788460/",
+    "photographer": "Luriko Yamaguchi"
+  },
+  {
+    "key": "ws-reeses",
+    "dish": "Reese's Peanut Butter Cups",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/photo-of-cupcakes-with-sprinkles-5846193/",
+    "photographer": "ROMAN ODINTSOV"
+  },
+  {
+    "key": "ws-skittles",
+    "dish": "Skittles Original",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-skittles.jpg",
+    "photographer": "Wingsnack (AI-generated)"
+  },
+  {
+    "key": "ws-altoids",
+    "dish": "Altoids Peppermint",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-altoids.jpg",
+    "photographer": "Wingsnack (AI-generated)"
+  },
+  {
+    "key": "ws-magazine-trio",
+    "dish": "Magazine trio",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/a-stack-of-open-magazines-4271613/",
+    "photographer": "alleksana"
+  },
+  {
+    "key": "ws-people",
+    "dish": "People magazine",
+    "source": "Unsplash",
+    "url": "https://images.unsplash.com/photo-1588775161074-a5a92eaa9a37?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "photographer": "Content Pixie"
+  },
+  {
+    "key": "ws-time",
+    "dish": "TIME magazine",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/stylish-sunglasses-placed-on-opened-magazines-8685533/",
+    "photographer": "Wallace Chuck"
+  },
+  {
+    "key": "ws-sports-illustrated",
+    "dish": "Sports Illustrated",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-sports-illustrated.jpg",
+    "photographer": "Wingsnack (AI-generated)"
+  },
+  {
+    "key": "ws-bestseller",
+    "dish": "Bestseller paperback",
+    "source": "Unsplash",
+    "url": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "photographer": "Blaz Photo"
+  },
+  {
+    "key": "ws-crossword-book",
+    "dish": "Crossword puzzle book",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-crossword-book.jpg",
+    "photographer": "Wingsnack (AI-generated)"
+  },
+  {
+    "key": "ws-neck-pillow",
+    "dish": "Memory-foam neck pillow",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/backpack-with-neck-pillow-and-travel-bag-lying-on-ground-25210705/",
+    "photographer": "Taylor Thompson"
+  },
+  {
+    "key": "ws-eye-mask",
+    "dish": "Sleep eye mask",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/woman-wearing-eye-mask-lying-on-white-bed-6443381/",
+    "photographer": "Pavel Danilyuk"
+  },
+  {
+    "key": "ws-earplugs",
+    "dish": "Foam earplugs",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-photo-of-woman-putting-an-earplug-8488000/",
+    "photographer": "Kindel Media"
+  },
+  {
+    "key": "ws-compression-socks",
+    "dish": "Compression socks",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/man-dressing-brown-stocks-19882187/",
+    "photographer": "Jonathan Borba"
+  },
+  {
+    "key": "ws-travel-blanket",
+    "dish": "Travel blanket",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/rolled-textile-patterns-in-cozy-neutrals-33653811/",
+    "photographer": "Engin Akyurt"
+  },
+  {
+    "key": "ws-toiletries-kit",
+    "dish": "Travel toiletries kit",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/brown-bottles-and-dried-white-flowers-near-folded-towels-7796990/",
+    "photographer": "Alesia Kozik"
+  },
+  {
+    "key": "ws-airplane-slippers",
+    "dish": "Airplane slippers",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/fluffy-sandals-on-the-feet-of-a-woman-6633324/",
+    "photographer": "kaboompics"
+  },
+  {
+    "key": "ws-flip-flops",
+    "dish": "Travel flip-flops",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/pink-and-blue-flip-flops-on-brown-sand-8455822/",
+    "photographer": "RDNE Stock project"
+  },
+  {
+    "key": "ws-usb-c-cable",
+    "dish": "USB-C cable, 6 ft",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/usb-c-cable-on-white-surface-3921713/",
+    "photographer": "ready made"
+  },
+  {
+    "key": "ws-lightning-cable",
+    "dish": "Lightning cable, 6 ft",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/white-power-bank-and-blue-coated-wires-4072683/",
+    "photographer": "Markus Winkler"
+  },
+  {
+    "key": "ws-power-bank",
+    "dish": "Power bank, 10,000 mAh",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+    "photographer": "Eleonora Vokueva"
+  },
+  {
+    "key": "ws-wired-earbuds",
+    "dish": "Wired earbuds",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/earpiece-of-an-earphones-11773870/",
+    "photographer": "Towfiqu barbhuiya"
+  },
+  {
+    "key": "ws-wall-charger",
+    "dish": "USB-C wall charger",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-wall-charger.jpg",
+    "photographer": "Wingsnack (AI-generated)"
+  },
+  {
+    "key": "ws-red-eye-kit",
+    "dish": "Red-eye kit",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-red-eye-kit.jpg",
+    "photographer": "Wingsnack (AI-generated)"
+  },
+  {
+    "key": "ws-movie-night",
+    "dish": "In-flight movie night",
+    "source": "Own image",
+    "url": "artboards/store-photos/ws-movie-night.jpg",
+    "photographer": "Wingsnack (AI-generated)"
   }
 ]
