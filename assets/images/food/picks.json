@@ -668,5 +668,455 @@
     "searchUnsplash": "https://unsplash.com/s/photos/chicken-wings-beer?orientation=landscape&license=free",
     "url": "https://www.pexels.com/photo/selective-focus-of-beer-glass-and-fried-chicken-20329559/",
     "photographer": "Doğu Tuncer"
+  },
+  {
+    "key": "ws-flight-box",
+    "dish": "Flight Box",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/boxed%20sandwich%20lunch%20chips/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/boxed-sandwich-lunch-chips?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-breakfast-box",
+    "dish": "Breakfast Box",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/croissant%20yogurt%20breakfast/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/croissant-yogurt-breakfast?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-veggie-wrap-box",
+    "dish": "Veggie Wrap Box",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/hummus%20veggie%20wrap/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/hummus-veggie-wrap?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-chicken-caesar-box",
+    "dish": "Chicken Caesar Box",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/chicken%20caesar%20wrap/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/chicken-caesar-wrap?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-snack-box",
+    "dish": "Snack Box",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/cheese%20crackers%20snack%20box/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/cheese-crackers-snack-box?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-kids-box",
+    "dish": "Kids Box",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/peanut%20butter%20jelly%20sandwich%20lunchbox/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/peanut-butter-jelly-sandwich-lunchbox?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-coca-cola",
+    "dish": "Coca-Cola 20 oz",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/cola%20glass%20ice/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/cola-glass-ice?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-diet-coke",
+    "dish": "Diet Coke 20 oz",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/soda%20glass%20ice/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/soda-glass-ice?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-sprite",
+    "dish": "Sprite 20 oz",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/lemon%20lime%20soda%20glass/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/lemon-lime-soda-glass?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-dasani",
+    "dish": "Dasani water 1 L",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/water%20bottle/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/water-bottle?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-frappuccino",
+    "dish": "Starbucks Frappuccino",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/bottled%20iced%20coffee/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/bottled-iced-coffee?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-red-bull",
+    "dish": "Red Bull 12 oz",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/energy%20drink%20glass/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/energy-drink-glass?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-doritos",
+    "dish": "Doritos Nacho Cheese",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/nacho%20tortilla%20chips/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/nacho-tortilla-chips?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-lays",
+    "dish": "Lay's Classic",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/potato%20chips%20bowl/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/potato-chips-bowl?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-pringles",
+    "dish": "Pringles Original",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/stacked%20potato%20crisps/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/stacked-potato-crisps?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-trail-mix",
+    "dish": "Planters trail mix",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/trail%20mix%20nuts%20raisins/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/trail-mix-nuts-raisins?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-clif-bar",
+    "dish": "Clif Bar",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/granola%20energy%20bar/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/granola-energy-bar?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-jerky",
+    "dish": "Beef jerky",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/beef%20jerky/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/beef-jerky?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-sour-gummy-mix",
+    "dish": "Sour gummy mix",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/sour%20gummy%20candy/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/sour-gummy-candy?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-snickers",
+    "dish": "Snickers",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/chocolate%20bar%20caramel%20peanuts/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/chocolate-bar-caramel-peanuts?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-mms",
+    "dish": "M&M's Peanut",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/candy%20coated%20chocolates/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/candy-coated-chocolates?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-reeses",
+    "dish": "Reese's Peanut Butter Cups",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/peanut%20butter%20cups/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/peanut-butter-cups?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-skittles",
+    "dish": "Skittles Original",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/colorful%20fruit%20candy/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/colorful-fruit-candy?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-altoids",
+    "dish": "Altoids Peppermint",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/peppermint%20mints/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/peppermint-mints?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-magazine-trio",
+    "dish": "Magazine trio",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/open%20magazine%20pages/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/open-magazine-pages?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-people",
+    "dish": "People magazine",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/reading%20magazine/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/reading-magazine?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-time",
+    "dish": "TIME magazine",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/magazine%20coffee%20table/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/magazine-coffee-table?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-sports-illustrated",
+    "dish": "Sports Illustrated",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/sports%20magazine%20reading/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/sports-magazine-reading?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-bestseller",
+    "dish": "Bestseller paperback",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/paperback%20book%20reading/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/paperback-book-reading?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-crossword-book",
+    "dish": "Crossword puzzle book",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/crossword%20puzzle%20pencil/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/crossword-puzzle-pencil?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-neck-pillow",
+    "dish": "Memory-foam neck pillow",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/travel%20neck%20pillow/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/travel-neck-pillow?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-eye-mask",
+    "dish": "Sleep eye mask",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/sleep%20eye%20mask/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/sleep-eye-mask?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-earplugs",
+    "dish": "Foam earplugs",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/foam%20earplugs/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/foam-earplugs?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-compression-socks",
+    "dish": "Compression socks",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/compression%20socks/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/compression-socks?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-travel-blanket",
+    "dish": "Travel blanket",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/fleece%20blanket%20folded/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/fleece-blanket-folded?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-toiletries-kit",
+    "dish": "Travel toiletries kit",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/travel%20toiletries%20kit/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/travel-toiletries-kit?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-airplane-slippers",
+    "dish": "Airplane slippers",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/soft%20slippers/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/soft-slippers?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-flip-flops",
+    "dish": "Travel flip-flops",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/flip%20flops/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/flip-flops?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-usb-c-cable",
+    "dish": "USB-C cable, 6 ft",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/usb%20c%20cable/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/usb-c-cable?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-lightning-cable",
+    "dish": "Lightning cable, 6 ft",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/phone%20charging%20cable/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/phone-charging-cable?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-power-bank",
+    "dish": "Power bank, 10,000 mAh",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/power%20bank%20charging%20phone/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/power-bank-charging-phone?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-wired-earbuds",
+    "dish": "Wired earbuds",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/wired%20earphones/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/wired-earphones?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-wall-charger",
+    "dish": "USB-C wall charger",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/usb%20wall%20charger/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/usb-wall-charger?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-red-eye-kit",
+    "dish": "Red-eye kit",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/travel%20pillow%20eye%20mask/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/travel-pillow-eye-mask?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
+  },
+  {
+    "key": "ws-movie-night",
+    "dish": "In-flight movie night",
+    "usedBy": "Wingsnack store (no logos)",
+    "optional": false,
+    "searchPexels": "https://www.pexels.com/search/candy%20chips%20soda%20snacks/?orientation=landscape",
+    "searchUnsplash": "https://unsplash.com/s/photos/candy-chips-soda-snacks?orientation=landscape&license=free",
+    "url": "",
+    "photographer": ""
   }
 ]

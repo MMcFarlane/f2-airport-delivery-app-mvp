@@ -111,6 +111,58 @@ export const WINGSNACK_ITEMS: WingsnackSeedItem[] = [
   { id: 'ws-movie-night', department: 'food_boxes', kind: 'special', badge: 'SAVE $2', name: 'In-flight movie night', description: 'Sour gummy mix, Pringles and a Coca-Cola.', priceCents: 975, compareAtCents: 1175, pickMinutes: SHELF, imageColor: PINK },
 ];
 
+/**
+ * Search words for each product's stock photo: the product itself, never its brand or packaging, so no logo shows.
+ * `npm run fetch:food-photos` turns these into Pexels and Unsplash search links in assets/images/food/picks.json.
+ */
+export const WINGSNACK_PHOTO_QUERIES: Record<string, string> = {
+  'ws-flight-box': 'boxed sandwich lunch chips',
+  'ws-breakfast-box': 'croissant yogurt breakfast',
+  'ws-veggie-wrap-box': 'hummus veggie wrap',
+  'ws-chicken-caesar-box': 'chicken caesar wrap',
+  'ws-snack-box': 'cheese crackers snack box',
+  'ws-kids-box': 'peanut butter jelly sandwich lunchbox',
+  'ws-coca-cola': 'cola glass ice',
+  'ws-diet-coke': 'soda glass ice',
+  'ws-sprite': 'lemon lime soda glass',
+  'ws-dasani': 'water bottle',
+  'ws-frappuccino': 'bottled iced coffee',
+  'ws-red-bull': 'energy drink glass',
+  'ws-doritos': 'nacho tortilla chips',
+  'ws-lays': 'potato chips bowl',
+  'ws-pringles': 'stacked potato crisps',
+  'ws-trail-mix': 'trail mix nuts raisins',
+  'ws-clif-bar': 'granola energy bar',
+  'ws-jerky': 'beef jerky',
+  'ws-sour-gummy-mix': 'sour gummy candy',
+  'ws-snickers': 'chocolate bar caramel peanuts',
+  'ws-mms': 'candy coated chocolates',
+  'ws-reeses': 'peanut butter cups',
+  'ws-skittles': 'colorful fruit candy',
+  'ws-altoids': 'peppermint mints',
+  'ws-magazine-trio': 'open magazine pages',
+  'ws-people': 'reading magazine',
+  'ws-time': 'magazine coffee table',
+  'ws-sports-illustrated': 'sports magazine reading',
+  'ws-bestseller': 'paperback book reading',
+  'ws-crossword-book': 'crossword puzzle pencil',
+  'ws-neck-pillow': 'travel neck pillow',
+  'ws-eye-mask': 'sleep eye mask',
+  'ws-earplugs': 'foam earplugs',
+  'ws-compression-socks': 'compression socks',
+  'ws-travel-blanket': 'fleece blanket folded',
+  'ws-toiletries-kit': 'travel toiletries kit',
+  'ws-airplane-slippers': 'soft slippers',
+  'ws-flip-flops': 'flip flops',
+  'ws-usb-c-cable': 'usb c cable',
+  'ws-lightning-cable': 'phone charging cable',
+  'ws-power-bank': 'power bank charging phone',
+  'ws-wired-earbuds': 'wired earphones',
+  'ws-wall-charger': 'usb wall charger',
+  'ws-red-eye-kit': 'travel pillow eye mask',
+  'ws-movie-night': 'candy chips soda snacks',
+};
+
 /** Rows for `menu_items`, in catalog order. */
 export function wingsnackMenuRows() {
   return WINGSNACK_ITEMS.map((item, index) => ({
@@ -131,5 +183,7 @@ export function wingsnackMenuRows() {
     position: index + 1,
     department: item.department,
     taxCategory: departmentTaxCategory(item.department),
+    // Shows the bundled photo once one is picked; until then the colored box.
+    imageKey: item.id,
   }));
 }

@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 
 import { CUISINE_GROUPS, dishImageKey, MENU_SLOTS } from '../src/data/places/menus';
 import { FIXTURE_PHOTO_QUERIES, fixtureImageKey } from '../src/data/sqlite/fixture-photos';
+import { WINGSNACK_ITEMS, WINGSNACK_PHOTO_QUERIES } from '../src/data/wingsnack/catalog';
 
 import { photoDownload, searchLinks } from './food-photo-links';
 
@@ -104,7 +105,7 @@ async function main(): Promise<void> {
   }
 }
 
-/** Every key the app can ask for: 13 cuisine groups × 4 dishes, then the fixture dishes. */
+/** Every key the app can ask for: 13 cuisine groups × 4 dishes, the fixture dishes, then Wingsnack products. */
 function wantedPhotos(): Wanted[] {
   const groups = CUISINE_GROUPS.flatMap((group) =>
     MENU_SLOTS.map((slot) => ({
@@ -122,7 +123,15 @@ function wantedPhotos(): Wanted[] {
     optional: true,
     query,
   }));
-  return [...groups, ...fixtures];
+  // Wingsnack products: the key is the item id. Photos must show no brand logo.
+  const store = WINGSNACK_ITEMS.map((item) => ({
+    key: item.id,
+    dish: item.name,
+    usedBy: 'Wingsnack store (no logos)',
+    optional: false,
+    query: WINGSNACK_PHOTO_QUERIES[item.id] ?? item.name,
+  }));
+  return [...groups, ...fixtures, ...store];
 }
 
 /** Keeps the url and photographer already filled in; refreshes everything else from the code. */
