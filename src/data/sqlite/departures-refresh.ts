@@ -23,6 +23,8 @@ export async function prepareDepartures(db: SQLiteDatabase, now = new Date()): P
   const today = airportToday(now);
   await db.runAsync('DELETE FROM departures WHERE departure_date < ?', today);
   await db.runAsync('DELETE FROM flight_gates WHERE departure_date < ?', today);
+  await db.runAsync('DELETE FROM arrivals WHERE arrival_date < ?', today);
+  await db.runAsync('DELETE FROM flight_arrivals WHERE arrival_date < ?', today);
 
   const stored = await db.getFirstAsync<{ count: number }>('SELECT count(*) AS count FROM departures');
   if ((stored?.count ?? 0) > 0) return;

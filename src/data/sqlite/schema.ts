@@ -174,3 +174,31 @@ export const CHECKOUT_SQL = `
 ALTER TABLE orders ADD COLUMN checkout_id TEXT;
 CREATE INDEX IF NOT EXISTS idx_orders_checkout ON orders(checkout_id);
 `;
+
+/** Version 10: the ATL arrivals board and inbound flights' landing details, for Check your connection. */
+export const ARRIVALS_SQL = `
+CREATE TABLE IF NOT EXISTS arrivals (
+  flight_number TEXT NOT NULL,
+  airline TEXT NOT NULL,
+  status TEXT NOT NULL,
+  origin TEXT NOT NULL,
+  origin_iata TEXT NOT NULL,
+  scheduled_time TEXT NOT NULL,
+  arrival_date TEXT NOT NULL,
+  codeshares TEXT NOT NULL DEFAULT '[]',
+  PRIMARY KEY (flight_number, arrival_date, scheduled_time)
+);
+
+CREATE TABLE IF NOT EXISTS arrival_board (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  fetched_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS flight_arrivals (
+  flight_number TEXT NOT NULL,
+  arrival_date TEXT NOT NULL,
+  arrival TEXT,
+  fetched_at TEXT NOT NULL,
+  PRIMARY KEY (flight_number, arrival_date)
+);
+`;

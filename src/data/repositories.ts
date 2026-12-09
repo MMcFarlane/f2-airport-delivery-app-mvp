@@ -12,6 +12,8 @@ import type {
   Restaurant,
   DepartureFlight,
   FlightGate,
+  ArrivalFlight,
+  FlightArrival,
   GateSource,
   Trip,
 } from '@/src/domain';
@@ -111,6 +113,10 @@ export type FlightRepository = {
   listDepartures(): Promise<DepartureFlight[]>;
   /** The ATL departure gate from SkyLink. Null when there is no key, no ATL leg, or no answer. */
   departureGate(flightNumber: string): Promise<FlightGate | null>;
+  /** Inbound ATL flights. Refreshes from SkyLink at most every 15 minutes; only Check your connection asks. */
+  listArrivals(): Promise<ArrivalFlight[]>;
+  /** Where and when a flight lands at ATL. Cached for 5 minutes. Null when there is no key, no ATL leg, or no answer. */
+  arrival(flightNumber: string): Promise<FlightArrival | null>;
 };
 
 export type PhotoRepository = {

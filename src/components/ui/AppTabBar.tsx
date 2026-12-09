@@ -12,6 +12,7 @@ import { colors, type } from '@/src/theme';
 const hrefs: Record<string, Href> = {
   index: '/',
   browse: '/browse',
+  flight: '/flight' as Href,
   orders: '/orders',
   account: '/account',
 };
@@ -19,6 +20,7 @@ const hrefs: Record<string, Href> = {
 const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
   index: 'home',
   browse: 'search',
+  flight: 'airplane-outline',
   orders: 'receipt',
   account: 'person-outline',
 };

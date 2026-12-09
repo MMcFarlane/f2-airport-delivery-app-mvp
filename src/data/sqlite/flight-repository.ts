@@ -1,17 +1,19 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { SKYLINK_GATE_CACHE_MINUTES } from '@/src/config/skylink';
+import { SKYLINK_GATE_CACHE_MINUTES, SKYLINK_REFRESH_MINUTES } from '@/src/config/skylink';
 import type { FlightRepository } from '@/src/data/repositories';
 import {
   airportToday,
   findDeparture,
+  flightStatusToArrival,
   flightStatusToGate,
+  scheduleRowsToArrivals,
   normalizeFlightNumber,
   shouldRefresh,
   upcomingDepartures,
 } from '@/src/data/skylink/board';
-import { fetchFlightStatus } from '@/src/data/skylink/client';
-import type { DepartureFlight, FlightGate } from '@/src/domain';
+import { fetchArrivalRows, fetchFlightStatus } from '@/src/data/skylink/client';
+import type { ArrivalFlight, DepartureFlight, FlightArrival, FlightGate } from '@/src/domain';
 
 type DepartureRow = {
   flight_number: string;
@@ -21,6 +23,17 @@ type DepartureRow = {
   destination_iata: string;
   scheduled_time: string;
   departure_date: string;
+};
+
+type ArrivalRow = {
+  flight_number: string;
+  airline: string;
+  status: string;
+  origin: string;
+  origin_iata: string;
+  scheduled_time: string;
+  arrival_date: string;
+  codeshares: string;
 };
 
 type GateRow = {
@@ -100,5 +113,110 @@ export class SqliteFlightRepository implements FlightRepository {
       console.warn(caught instanceof Error ? caught.message : 'SkyLink flight status failed.');
       return cached ? { gate: cached.gate, terminal: cached.terminal, status: cached.status } : null;
     }
+  }
+
+  async listArrivals(): Promise<ArrivalFlight[]> {
+    await this.refreshArrivals(new Date());
+    const rows = await this.db.getAllAsync<ArrivalRow>(
+      `SELECT flight_number, airline, status, origin, origin_iata, scheduled_time, arrival_date, codeshares
+       FROM arrivals
+       ORDER BY arrival_date, scheduled_time, flight_number`,
+    );
+    return rows.map((row) => ({
+      flightNumber: row.flight_number,
+      airline: row.airline,
+      status: row.status,
+      origin: row.origin,
+      originIata: row.origin_iata,
+      scheduledTime: row.scheduled_time,
+      arrivalDate: row.arrival_date,
+      codeshares: parseCodes(row.codeshares),
+    }));
+  }
+
+  async arrival(flightNumber: string): Promise<FlightArrival | null> {
+    const number = normalizeFlightNumber(flightNumber);
+    if (!number || !this.apiKey) return null;
+    const now = new Date();
+    const day = airportToday(now);
+    const cached = await this.db.getFirstAsync<{ arrival: string | null; fetched_at: string }>(
+      'SELECT arrival, fetched_at FROM flight_arrivals WHERE flight_number = ? AND arrival_date = ?',
+      number,
+      day,
+    );
+    const stored = cached ? parseArrival(cached.arrival) : null;
+    if (cached && !shouldRefresh(cached.fetched_at, now, SKYLINK_GATE_CACHE_MINUTES)) return stored;
+
+    try {
+      const arrival = flightStatusToArrival(await fetchFlightStatus(this.apiKey, number), now);
+      await this.db.runAsync(
+        `INSERT INTO flight_arrivals (flight_number, arrival_date, arrival, fetched_at) VALUES (?, ?, ?, ?)
+         ON CONFLICT(flight_number, arrival_date) DO UPDATE SET arrival = excluded.arrival, fetched_at = excluded.fetched_at`,
+        number,
+        day,
+        arrival ? JSON.stringify(arrival) : null,
+        now.toISOString(),
+      );
+      return arrival;
+    } catch (caught) {
+      console.warn(caught instanceof Error ? caught.message : 'SkyLink flight status failed.');
+      return stored;
+    }
+  }
+
+  /** Replaces the arrivals board at most every SKYLINK_REFRESH_MINUTES. Never throws; keeps the stored board. */
+  private async refreshArrivals(now: Date): Promise<void> {
+    if (!this.apiKey) return;
+    try {
+      const board = await this.db.getFirstAsync<{ fetched_at: string | null }>(
+        'SELECT fetched_at FROM arrival_board WHERE id = 1',
+      );
+      if (!shouldRefresh(board?.fetched_at ?? null, now, SKYLINK_REFRESH_MINUTES)) return;
+      const flights = scheduleRowsToArrivals(await fetchArrivalRows(this.apiKey, now), now);
+      if (flights.length === 0) return;
+      await this.db.withTransactionAsync(async () => {
+        await this.db.execAsync('DELETE FROM arrivals');
+        for (const flight of flights) {
+          await this.db.runAsync(
+            `INSERT OR REPLACE INTO arrivals (
+               flight_number, airline, status, origin, origin_iata, scheduled_time, arrival_date, codeshares
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            flight.flightNumber,
+            flight.airline,
+            flight.status,
+            flight.origin,
+            flight.originIata,
+            flight.scheduledTime,
+            flight.arrivalDate,
+            JSON.stringify(flight.codeshares),
+          );
+        }
+        await this.db.runAsync(
+          `INSERT INTO arrival_board (id, fetched_at) VALUES (1, ?)
+           ON CONFLICT(id) DO UPDATE SET fetched_at = excluded.fetched_at`,
+          now.toISOString(),
+        );
+      });
+    } catch (caught) {
+      console.warn(caught instanceof Error ? caught.message : 'SkyLink arrivals refresh failed.', 'Keeping the stored board.');
+    }
+  }
+}
+
+function parseCodes(value: string): string[] {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.filter((code): code is string => typeof code === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function parseArrival(value: string | null): FlightArrival | null {
+  if (!value) return null;
+  try {
+    return JSON.parse(value) as FlightArrival;
+  } catch {
+    return null;
   }
 }

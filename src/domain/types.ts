@@ -108,6 +108,33 @@ export type FlightGate = {
   status: string | null;
 };
 
+/** An inbound ATL flight from SkyLink's arrivals board. */
+export type ArrivalFlight = {
+  flightNumber: string;
+  airline: string;
+  status: string;
+  origin: string;
+  originIata: string;
+  scheduledTime: string;
+  arrivalDate: string;
+  /** Other airlines' numbers for the same flight, such as a Delta number on an Air France flight. */
+  codeshares: string[];
+};
+
+/** Where and when an inbound flight lands at ATL, from SkyLink flight_status. Unknowns are null. */
+export type FlightArrival = {
+  flightNumber: string;
+  airline: string | null;
+  origin: string | null;
+  status: string | null;
+  gate: string | null;
+  terminal: string | null;
+  baggage: string | null;
+  /** ISO instants. `landingAt` is the best guess: actual, then estimated, then scheduled. */
+  scheduledAt: string | null;
+  landingAt: string | null;
+};
+
 export type DepartureFlight = {
   flightNumber: string;
   airline: string;

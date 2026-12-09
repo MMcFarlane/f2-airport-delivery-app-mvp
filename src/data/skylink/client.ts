@@ -32,6 +32,13 @@ export async function fetchDepartureRows(
   };
 }
 
+/** Inbound ATL flights: the same row shape as departures, with Origin in place of Destination. */
+export async function fetchArrivalRows(apiKey: string, now: Date, timeoutMs = SKYLINK_TIMEOUT_MS): Promise<unknown[]> {
+  const url = `${BASE_URL}/schedules/arrivals?iata=${airport.iata}&ts=${now.getTime()}`;
+  const body = (await getJson(url, apiKey, timeoutMs, 'arrivals')) as { flights?: unknown };
+  return Array.isArray(body.flights) ? body.flights : [];
+}
+
 /** Returns null on 404, which SkyLink sends when the flight is not operating today. */
 export async function fetchFlightStatus(
   apiKey: string,

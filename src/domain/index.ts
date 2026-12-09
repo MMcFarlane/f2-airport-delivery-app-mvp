@@ -15,12 +15,24 @@ export {
   minutesRangeLabel,
   storeDepartments,
   storeDepartmentTitles,
+  gateSpot,
+  concourseHops,
   wingsnackMinutes,
   wingsnackRoute,
   withGateDelivery,
   WINGSNACK_MAX_MINUTES,
 } from './wingsnack';
-export type { GateRoute, StoreDepartment, TaxCategory } from './wingsnack';
+export type { GateRoute, GateSpot, StoreDepartment, TaxCategory } from './wingsnack';
+export {
+  connectionPlan,
+  connectionVerdict,
+  verdictLabels,
+  walkBetweenGates,
+  COMFORTABLE_SPARE_MINUTES,
+  TIGHT_SPARE_MINUTES,
+  UNKNOWN_WALK_MINUTES,
+} from './connection';
+export type { ConnectionPlan, ConnectionVerdict, GateWalk } from './connection';
 export type { PriceLine, PriceQuote } from './pricing';
 export {
   addMinutes,
@@ -161,7 +173,9 @@ export type {
   PlacePhoto,
   Profile,
   ProfileNotifications,
+  ArrivalFlight,
   DepartureFlight,
+  FlightArrival,
   FlightGate,
   GateSource,
   Restaurant,

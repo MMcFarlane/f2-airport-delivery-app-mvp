@@ -99,7 +99,7 @@ Reference cart math from the mock: subtotal $21.00, FLY10 on the $14.50 burger i
 
 ## Screens
 
-Tabs: Home, Browse, Orders, Account.
+Tabs: Home, Browse, Check flight (from Phase 17), Orders, Account.
 
 Cart is not a tab. The header bag on Home and Featured items opens it, as does the menu View cart bar. Cart, the menu, item detail, confirmation, and the Courier view have no tab bar. The trip sheet covers the tab bar.
 
@@ -145,7 +145,7 @@ Home stays active on Home. Browse stays active on the hub and the three list scr
 | 14. Home redesign | [phases/14-home.md](phases/14-home.md) | Done in code; device check in build 4 |
 | 15. Store screens and split checkout | [phases/15-store-screens-and-split-checkout.md](phases/15-store-screens-and-split-checkout.md) | Done in code; device check in build 4 |
 | 16. Active order on Home | [phases/16-active-order.md](phases/16-active-order.md) | Done in code; device check in build 5 |
-| 17. Check your connection | [phases/17-check-flight.md](phases/17-check-flight.md) | Planned (build 5) |
+| 17. Check your connection | [phases/17-check-flight.md](phases/17-check-flight.md) | Done in code; device check in build 5 |
 
 ## External APIs
 

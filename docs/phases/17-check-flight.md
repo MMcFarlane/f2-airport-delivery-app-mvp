@@ -1,6 +1,19 @@
 # Phase 17 — Check your connection
 
-Status: Planned. Ships in TestFlight build 5.
+Status: Done in code (December 8, 2026). Checked against live SkyLink data and on web. Ships in TestFlight build 5.
+
+What was built, and where it differs from the plan below:
+
+- **The tab** is `app/(tabs)/flight.tsx`, labeled "Check flight" with a plane icon, between Browse and Orders. Its screen is `src/components/connection/ConnectionScreen.tsx`.
+- **Inbound search** covers flight numbers, codeshares, airline and origin city (`findArrivals`). A number that isn't on the board can be looked up anyway.
+- **The connecting flight** defaults to the trip's own flight and comes from the departures board, which covers the next 12 hours.
+- **Rules:** `src/domain/connection.ts`. The walk is the walk to the Plane Train, a 2-minute wait, 2 minutes per stop, then the walk to the gate. Along one concourse it's up to 6 minutes end to end. Until a gate is posted, it assumes 15 minutes. The thresholds are 30 and 10 minutes, as confirmed.
+- **Data:** database version 10 adds `arrivals`, `arrival_board` and `flight_arrivals`. The arrivals board refreshes only when the tab asks for it, at most every 15 minutes. Landing details are cached for 5 minutes. Past days are cleared at launch with the departures.
+- **"Order for your connection"** saves the connecting flight and gate as the trip and opens Home. It needs a departure gate, either from SkyLink or typed.
+- **Left out:** "Recent lookups" isn't built. The screen keeps the passenger's picks while the app is open.
+- **Checked live on December 8, 2026:** DL60 from Rio, landing at E6 at 04:48 (est.), connecting to AA3236 to Charlotte from T15 (boarding 05:35). The walk was 21 min (Plane Train E → T), with 26 min to spare: "Tight". "Order for your connection" moved the trip to T15.
+- **Known limit, not new:** the demo ordering clock is always 14:17 on the departure day. A connection that boards before about 14:45 therefore shows every restaurant as too late on Home. Connections in a daytime demo are unaffected.
+- **Not modeled:** customs. International arrivals (terminal I, baggage "INTL") must clear customs and re-check bags before connecting, which takes longer than the walk.
 
 Depends on [16-active-order.md](16-active-order.md).
 

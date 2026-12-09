@@ -1,6 +1,6 @@
 import { airport } from '@/src/config/airport';
 import { parseClock, todayInAirport, zonedDateTime, type CalendarDay } from '@/src/domain/clock';
-import type { DepartureFlight, FlightGate } from '@/src/domain/types';
+import type { ArrivalFlight, DepartureFlight, FlightArrival, FlightGate } from '@/src/domain/types';
 
 export const DEPARTURE_WINDOW_HOURS = 12;
 export const SHORT_DEPARTURE_COUNT = 6;
@@ -178,7 +178,105 @@ function published(value: unknown): string | null {
   return trimmed && !/^-+$/.test(trimmed) ? trimmed : null;
 }
 
-export function flightDepartureInstant(flight: DepartureFlight): Date | null {
+/** Arrivals worth offering: landed in the last hour, or due in the next 12. */
+export const ARRIVAL_LOOKBACK_HOURS = 1;
+
+export function scheduleRowsToArrivals(rows: readonly unknown[], now: Date): ArrivalFlight[] {
+  const today = todayInAirport(now, airport.timezone);
+  const start = now.getTime() - ARRIVAL_LOOKBACK_HOURS * 60 * 60 * 1000;
+  const end = now.getTime() + DEPARTURE_WINDOW_HOURS * 60 * 60 * 1000;
+  const flights: ArrivalFlight[] = [];
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') continue;
+    const record = row as Record<string, unknown>;
+    const flightNumber = text(record.Flight);
+    const scheduledTime = normalizeClock(text(record.Time));
+    const arrivalDate = parseSkyLinkDate(text(record.Date), today);
+    if (!flightNumber || !scheduledTime || !arrivalDate) continue;
+    const instant = arrivalInstant({ scheduledTime, arrivalDate });
+    if (!instant || instant.getTime() < start || instant.getTime() >= end) continue;
+    const codeshares = Array.isArray(record.Codeshares)
+      ? record.Codeshares.flatMap((entry) =>
+          entry && typeof entry === 'object' && text((entry as Record<string, unknown>).Flight)
+            ? [text((entry as Record<string, unknown>).Flight)]
+            : [],
+        )
+      : [];
+    flights.push({
+      flightNumber,
+      airline: text(record.Airline),
+      status: text(record.Status),
+      origin: text(record.Origin),
+      originIata: text(record.IATA),
+      scheduledTime,
+      arrivalDate,
+      codeshares,
+    });
+  }
+  flights.sort((a, b) => a.arrivalDate.localeCompare(b.arrivalDate) || a.scheduledTime.localeCompare(b.scheduledTime));
+  return flights;
+}
+
+export function arrivalInstant(flight: Pick<ArrivalFlight, 'scheduledTime' | 'arrivalDate'>): Date | null {
+  return flightDepartureInstant({ scheduledTime: flight.scheduledTime, departureDate: flight.arrivalDate });
+}
+
+/** Matches a flight number, its codeshares, the airline or the origin city. */
+export function findArrivals(flights: readonly ArrivalFlight[], query: string, limit = SHORT_DEPARTURE_COUNT): ArrivalFlight[] {
+  const number = normalizeFlightNumber(query);
+  const words = query.trim().toLowerCase();
+  if (!words) return flights.slice(0, limit);
+  return flights
+    .filter(
+      (flight) =>
+        normalizeFlightNumber(flight.flightNumber).includes(number) ||
+        flight.codeshares.some((code) => normalizeFlightNumber(code).includes(number)) ||
+        flight.airline.toLowerCase().includes(words) ||
+        flight.origin.toLowerCase().includes(words) ||
+        flight.originIata.toLowerCase() === words,
+    )
+    .slice(0, limit);
+}
+
+/**
+ * Maps a SkyLink flight_status body to its landing at ATL. Only an arrival at this airport counts.
+ * Times read like "14:51" with dates like "8 Dec"; landing is actual, then estimated, then scheduled.
+ */
+export function flightStatusToArrival(body: unknown, now = new Date()): FlightArrival | null {
+  if (!body || typeof body !== 'object') return null;
+  const record = body as Record<string, unknown>;
+  const arrival = record.arrival;
+  if (!arrival || typeof arrival !== 'object') return null;
+  const leg = arrival as Record<string, unknown>;
+  const to = text(leg.airport).split(/[\s•]+/)[0]?.toUpperCase() ?? '';
+  if (to !== airport.icao && to !== airport.iata) return null;
+  const today = todayInAirport(now, airport.timezone);
+  const at = (time: unknown, date: unknown): string | null => {
+    const clock = normalizeClock(text(time));
+    const day = parseSkyLinkDate(text(date), today);
+    if (!clock || !day) return null;
+    return flightDepartureInstant({ scheduledTime: clock, departureDate: day })?.toISOString() ?? null;
+  };
+  const scheduledAt = at(leg.scheduled_time, leg.scheduled_date);
+  const landingAt =
+    at(leg.actual_time, leg.actual_date ?? leg.scheduled_date) ??
+    at(leg.estimated_time, leg.estimated_date ?? leg.scheduled_date) ??
+    scheduledAt;
+  const departure = record.departure && typeof record.departure === 'object' ? (record.departure as Record<string, unknown>) : null;
+  return {
+    flightNumber: normalizeFlightNumber(text(record.flight_number)),
+    airline: published(record.airline),
+    origin: departure ? published(text(departure.airport).split('•').at(-1)) : null,
+    status: published(record.status),
+    gate: published(leg.gate)?.toUpperCase() ?? null,
+    terminal: published(leg.terminal),
+    baggage: published(leg.baggage),
+    scheduledAt,
+    landingAt,
+  };
+}
+
+export function flightDepartureInstant(flight: Pick<DepartureFlight, 'scheduledTime' | 'departureDate'>): Date | null {
   const clock = parseClock(flight.scheduledTime);
   const [year, month, day] = flight.departureDate.split('-').map(Number);
   if (!clock || !year || !month || !day) return null;

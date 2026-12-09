@@ -56,30 +56,59 @@ export type GateRoute = {
   walkMinutes: number;
 };
 
-/** How a Wingsnack runner gets from the serving hub to a gate, or null for a gate ATL doesn't have. */
-export function wingsnackRoute(gate: string | null): GateRoute | null {
+/** Where a gate is: its concourse, how far along it, and the walk from the concourse's Plane Train station. */
+export type GateSpot = {
+  concourse: Concourse;
+  /** 0 at the train station in the middle of the concourse, 1 at either end. */
+  share: number;
+  /** Which side of the station: -1 toward gate 1, 1 toward the last gate, 0 at the middle. */
+  side: -1 | 0 | 1;
+  walkFromTrainMinutes: number;
+};
+
+/** A real ATL gate, or null for one the airport doesn't have. */
+export function gateSpot(gate: string | null): GateSpot | null {
   if (!gate) return null;
   const concourse = concourseFromGate(gate);
   const number = Number(/\d+/.exec(gate)?.[0]);
   if (!concourse || !Number.isInteger(number)) return null;
   const count = airport.gateCounts[concourse];
   if (number < 1 || number > count) return null;
-
-  let best: { hub: WingsnackHub; hops: number } | null = null;
-  for (const hub of airport.wingsnackHubs) {
-    if (!(hub.covers as readonly Concourse[]).includes(concourse)) continue;
-    const hops = Math.abs(CONCOURSE_ORDER.indexOf(hub.concourse) - CONCOURSE_ORDER.indexOf(concourse));
-    if (!best || hops < best.hops) best = { hub, hops };
-  }
-  if (!best) return null;
-
   // The Plane Train stops at the middle of each concourse, so the walk grows toward either end.
   const middle = (count + 1) / 2;
   const reach = middle - 1;
   const share = reach > 0 ? Math.abs(number - middle) / reach : 0;
-  const walkMinutes = Math.round(WALK_MINUTES_NEAREST + (WALK_MINUTES_FARTHEST - WALK_MINUTES_NEAREST) * share);
+  const walkFromTrainMinutes = Math.round(
+    WALK_MINUTES_NEAREST + (WALK_MINUTES_FARTHEST - WALK_MINUTES_NEAREST) * share,
+  );
+  const side = number < middle ? -1 : number > middle ? 1 : 0;
+  return { concourse, share, side, walkFromTrainMinutes };
+}
 
-  return { hub: best.hub, concourse, trainMinutes: best.hops * TRAIN_MINUTES_PER_CONCOURSE, walkMinutes };
+/** How many Plane Train stops apart two concourses are. */
+export function concourseHops(from: Concourse, to: Concourse): number {
+  return Math.abs(CONCOURSE_ORDER.indexOf(from) - CONCOURSE_ORDER.indexOf(to));
+}
+
+/** How a Wingsnack runner gets from the serving hub to a gate, or null for a gate ATL doesn't have. */
+export function wingsnackRoute(gate: string | null): GateRoute | null {
+  const spot = gateSpot(gate);
+  if (!spot) return null;
+
+  let best: { hub: WingsnackHub; hops: number } | null = null;
+  for (const hub of airport.wingsnackHubs) {
+    if (!(hub.covers as readonly Concourse[]).includes(spot.concourse)) continue;
+    const hops = concourseHops(hub.concourse, spot.concourse);
+    if (!best || hops < best.hops) best = { hub, hops };
+  }
+  if (!best) return null;
+
+  return {
+    hub: best.hub,
+    concourse: spot.concourse,
+    trainMinutes: best.hops * TRAIN_MINUTES_PER_CONCOURSE,
+    walkMinutes: spot.walkFromTrainMinutes,
+  };
 }
 
 /** Minutes from order to gate for a Wingsnack item: pick it at the hub, ride the train, walk to the gate. */
